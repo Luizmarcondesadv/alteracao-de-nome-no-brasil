@@ -2,13 +2,12 @@ import Image from "next/image";
 
 import { LinkRastreavel } from "@/components/analytics/LinkRastreavel";
 import { Container } from "@/components/ui/Container";
+import { GOOGLE_REVIEWS_URL } from "@/lib/constants/site";
 import { criarLinkWhatsApp } from "@/lib/utils/links";
 
 import styles from "./Landing.module.css";
 
 export function HeroPrincipal() {
-  const googleReviewUrl = process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL ?? "";
-
   return (
     <section className={styles.hero}>
       <Container className={styles.heroGrid}>
@@ -33,7 +32,7 @@ export function HeroPrincipal() {
           </LinkRastreavel>
           <a
             className={styles.googleReview}
-            href={googleReviewUrl}
+            href={GOOGLE_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -44,11 +43,11 @@ export function HeroPrincipal() {
         <div className={styles.heroImageFrame}>
           <Image
             className={styles.heroImage}
-            src="/images/fotoHero.jpeg"
+            src="/images/fotoHero.jpg"
             alt="Dr. Luiz Fernando Marcondes durante atendimento jurídico"
-            width={693}
-            height={1040}
-            sizes="(max-width: 767px) 88vw, 42vw"
+            width={738}
+            height={1108}
+            sizes="(min-width: 1024px) 38vw, 1px"
             priority
           />
         </div>

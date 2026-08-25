@@ -27,7 +27,7 @@
 .toolbar > button:hover:not(:disabled),
 .toolbar > .active {
   border-color: var(--color-orange);
-  background: rgba(249, 128, 35, 0.13);
+  background: rgba(248, 129, 35, 0.13);
 }
 
 .toolbar > button:disabled {

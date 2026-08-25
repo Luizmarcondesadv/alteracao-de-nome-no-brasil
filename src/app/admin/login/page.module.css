@@ -23,7 +23,7 @@
 
 .label {
   margin-bottom: 0.5rem;
-  color: #a84d0c;
+  color: var(--color-orange);
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.14em;

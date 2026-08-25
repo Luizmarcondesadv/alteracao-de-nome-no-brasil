@@ -27,7 +27,7 @@
 }
 
 .primary:hover {
-  background: #ed741a;
+  background: var(--color-orange);
 }
 
 .secondary {
@@ -37,7 +37,7 @@
 
 .secondary:hover {
   border-color: var(--color-orange);
-  background: rgba(249, 128, 35, 0.08);
+  background: rgba(248, 129, 35, 0.08);
 }
 
 .light {

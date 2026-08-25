@@ -26,7 +26,7 @@ export function ArtigoPublicacao({
 }: ArtigoPublicacaoProps) {
   const canonical = artigo.seoCanonical || `${SITE_URL}/artigos/${artigo.slug}`;
   const imagem =
-    artigo.imagemOg || artigo.imagemCapa || `${SITE_URL}/images/fotoHero.jpeg`;
+    artigo.imagemOg || artigo.imagemCapa || `${SITE_URL}/images/fotoHero.jpg`;
   const dataPublicacao = artigo.dataPublicacao ?? artigo.createdAt;
   const jsonLd = {
     "@context": "https://schema.org",

@@ -110,7 +110,7 @@
 }
 
 .empty a {
-  color: #a84d0c;
+  color: var(--color-orange);
   font-weight: 700;
 }
 

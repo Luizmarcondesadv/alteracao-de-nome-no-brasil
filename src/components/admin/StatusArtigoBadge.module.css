@@ -13,8 +13,8 @@
 }
 
 .programado {
-  background: rgba(249, 128, 35, 0.18);
-  color: #8f4008;
+  background: rgba(248, 129, 35, 0.18);
+  color: var(--color-orange);
 }
 
 .publicado {

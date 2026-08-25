@@ -7,16 +7,31 @@
 }
 
 .hero {
-  padding: 3.5rem 0 5rem;
+  position: relative;
+  min-height: clamp(42rem, 110svh, 54rem);
+  padding: 4.5rem 0 5.5rem;
   overflow: hidden;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(60, 40, 32, 0.94) 0%,
+      rgba(60, 40, 32, 0.76) 48%,
+      rgba(83, 43, 20, 0.92) 100%
+    ),
+    url("/images/fotoHero.jpg");
+  background-position: 57% center;
+  background-size: cover;
 }
 
 .heroGrid {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 3rem;
 }
 
 .heroContent {
+  max-width: 43rem;
   align-self: center;
 }
 
@@ -73,7 +88,7 @@
 }
 
 .primaryCta:hover {
-  background: #ed741a;
+  background: var(--color-orange);
   transform: translateY(-1px);
 }
 
@@ -94,8 +109,9 @@
 
 .heroImageFrame {
   position: relative;
+  display: none;
   width: min(88%, 28rem);
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1;
   justify-self: center;
 }
 
@@ -113,9 +129,9 @@
   z-index: 1;
   width: 100%;
   height: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1;
   object-fit: cover;
-  object-position: 50% 58%;
+  object-position: 50% 38%;
 }
 
 .consequences {
@@ -233,15 +249,8 @@
 .comparisonCard ul {
   display: grid;
   gap: 0.75rem;
-  margin: 0 0 1.5rem;
-  padding-left: 1.25rem;
-}
-
-.comparisonCard > p {
   margin: 0;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--color-border);
-  font-weight: 700;
+  padding-left: 1.25rem;
 }
 
 .negativeCard h3 {
@@ -256,7 +265,7 @@
   max-width: 56rem;
   margin: 2rem auto 0;
   padding: 1rem 1.25rem;
-  border: 1px solid rgba(249, 128, 35, 0.45);
+  border: 1px solid rgba(248, 129, 35, 0.45);
   color: rgba(245, 239, 230, 0.8);
   font-size: 0.88rem;
   text-align: center;
@@ -360,7 +369,7 @@
 .relatedCard a {
   margin-top: auto;
   padding-top: 1rem;
-  color: #a84d0c;
+  color: var(--color-orange);
   font-weight: 700;
 }
 
@@ -411,37 +420,143 @@
 
 .feedbackScroller {
   display: flex;
+  align-items: flex-start;
   gap: 1rem;
   margin: 0 -1rem;
   padding: 0 1rem 1rem;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--color-orange) rgba(245, 239, 230, 0.16);
+  scrollbar-width: thin;
   scroll-snap-type: x mandatory;
 }
 
 .feedbackCard {
-  min-width: min(84vw, 22rem);
-  padding: 1.5rem;
+  display: flex;
+  width: min(78vw, 19rem);
+  min-width: min(78vw, 19rem);
+  aspect-ratio: 1;
+  flex: 0 0 min(78vw, 19rem);
+  flex-direction: column;
+  align-self: flex-start;
+  padding: 1.25rem;
+  overflow: hidden;
   border-radius: var(--radius-medium);
   background: var(--color-cream);
   color: var(--color-brown);
   scroll-snap-align: start;
 }
 
-.placeholderLabel {
-  color: #8b3d35;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+.feedbackCardExpanded {
+  aspect-ratio: auto;
+  overflow: visible;
 }
 
-.feedbackCard p {
-  margin: 1.25rem 0;
-  font-size: 1.05rem;
+.feedbackHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.feedbackHeader strong,
+.feedbackHeader > div:last-child > span {
+  display: block;
+}
+
+.feedbackHeader > div:last-child > span {
+  color: var(--color-brown-soft);
+  font-size: 0.76rem;
+}
+
+.feedbackAvatar {
+  position: relative;
+  flex: 0 0 3.5rem;
+}
+
+.feedbackAvatar > img,
+.feedbackInitial {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.feedbackInitial {
+  background: var(--color-orange);
+  color: var(--color-brown);
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.googleBadge {
+  position: absolute;
+  right: -0.2rem;
+  bottom: -0.15rem;
+  display: grid;
+  width: 1.3rem;
+  height: 1.3rem;
+  place-items: center;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(60, 40, 32, 0.2);
+}
+
+.googleBadge svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.feedbackStars {
+  display: flex;
+  gap: 0.08rem;
+  margin-top: 0.25rem;
+  color: var(--color-orange);
+}
+
+.feedbackStars svg {
+  fill: currentColor;
+}
+
+.feedbackQuote {
+  margin: 1rem 0 0.65rem;
+}
+
+.feedbackQuote p {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.feedbackCardExpanded .feedbackQuote p {
+  display: block;
+  overflow: visible;
+}
+
+.feedbackReadMore {
+  width: fit-content;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: var(--color-brown);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.4;
 }
 
 .feedbackCard footer {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-border);
   color: var(--color-brown-soft);
-  font-size: 0.82rem;
+  font-size: 0.72rem;
 }
 
 .feedbackDisclaimer {
@@ -553,7 +668,7 @@
 }
 
 .finalCta {
-  border-top: 1px solid rgba(249, 128, 35, 0.4);
+  border-top: 1px solid rgba(248, 129, 35, 0.4);
 }
 
 .finalCtaContent {
@@ -622,19 +737,9 @@
     padding-bottom: 6rem;
   }
 
-  .heroGrid,
   .lawyerGrid {
     grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
     align-items: center;
-  }
-
-  .heroImageFrame {
-    width: min(100%, 29rem);
-    justify-self: end;
-  }
-
-  .heroImageFrame::after {
-    transform: translate(1rem, 1rem);
   }
 
   .editorialNarrow,
@@ -652,21 +757,8 @@
 
   .comparisonCard,
   .situationCard,
-  .relatedCard,
-  .feedbackCard {
+  .relatedCard {
     padding: 2rem;
-  }
-
-  .feedbackScroller {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin: 0;
-    padding: 0;
-    overflow: visible;
-  }
-
-  .feedbackCard {
-    min-width: 0;
   }
 
   .lawyerGrid {
@@ -680,6 +772,83 @@
   .lawyerImage {
     height: 100%;
     min-height: 44rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    min-height: 0;
+    background: var(--color-brown);
+  }
+
+  .heroGrid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(22rem, 0.85fr);
+    align-items: center;
+  }
+
+  .heroImageFrame {
+    display: block;
+    width: min(100%, 31rem);
+    justify-self: end;
+  }
+
+  .heroImageFrame::after {
+    transform: translate(1rem, 1rem);
+  }
+
+  .feedbackScroller {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .feedbackCard {
+    width: 100%;
+    min-width: 0;
+    flex-basis: auto;
+    padding: 1rem;
+  }
+
+  .feedbackCardExpanded {
+    grid-column: span 2;
+  }
+
+  .feedbackAvatar {
+    flex-basis: 2.75rem;
+  }
+
+  .feedbackAvatar > img,
+  .feedbackInitial {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .feedbackQuote {
+    margin: 0.75rem 0 0.4rem;
+  }
+
+  .feedbackQuote p {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    -webkit-line-clamp: 3;
+  }
+
+  .feedbackCardExpanded .feedbackQuote p {
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  .feedbackReadMore {
+    font-size: 0.76rem;
+  }
+
+  .feedbackCard footer {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    font-size: 0.65rem;
   }
 }
 
@@ -697,5 +866,11 @@
 
   .stepsGrid li:last-child {
     border-right: 0;
+  }
+}
+
+@media (min-width: 75rem) {
+  .feedbackScroller {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }

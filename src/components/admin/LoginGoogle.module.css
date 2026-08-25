@@ -14,7 +14,7 @@
 
 .googleButton:hover:not(:disabled) {
   border-color: var(--color-orange);
-  background: rgba(249, 128, 35, 0.08);
+  background: rgba(248, 129, 35, 0.08);
 }
 
 .googleButton:disabled {

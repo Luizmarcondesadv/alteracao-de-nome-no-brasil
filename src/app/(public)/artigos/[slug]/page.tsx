@@ -30,7 +30,7 @@ export async function generateMetadata({
   const description = artigo.seoDescription || artigo.resumo;
   const canonical = artigo.seoCanonical || `${SITE_URL}/artigos/${artigo.slug}`;
   const image =
-    artigo.imagemOg || artigo.imagemCapa || `${SITE_URL}/images/fotoHero.jpeg`;
+    artigo.imagemOg || artigo.imagemCapa || `${SITE_URL}/images/fotoHero.jpg`;
 
   return {
     title,

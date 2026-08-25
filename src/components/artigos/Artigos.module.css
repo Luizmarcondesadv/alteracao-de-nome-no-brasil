@@ -83,7 +83,7 @@
 }
 
 .cardMeta span {
-  color: #a84d0c;
+  color: var(--color-orange);
 }
 
 .articleCard h2 {
@@ -98,7 +98,7 @@
 
 .articleCard h2 a:hover,
 .readMore:hover {
-  color: #a84d0c;
+  color: var(--color-orange);
 }
 
 .articleCard p {
@@ -148,7 +148,7 @@
 }
 
 .pagination a {
-  color: #a84d0c;
+  color: var(--color-orange);
   font-weight: 700;
 }
 
@@ -180,7 +180,7 @@
 
 .articleCategory {
   margin-bottom: 0.8rem;
-  color: #a84d0c;
+  color: var(--color-orange);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -242,7 +242,7 @@
 }
 
 .tableOfContents a {
-  text-decoration-color: rgba(249, 128, 35, 0.5);
+  text-decoration-color: rgba(248, 129, 35, 0.5);
   text-underline-offset: 0.2em;
 }
 
@@ -304,7 +304,7 @@
 }
 
 .richContent a {
-  color: #a84d0c;
+  color: var(--color-orange);
   font-weight: 600;
   text-underline-offset: 0.18em;
 }

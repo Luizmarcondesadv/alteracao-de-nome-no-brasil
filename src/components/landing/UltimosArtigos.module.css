@@ -12,7 +12,7 @@
 
 .heading p {
   margin-bottom: 0.6rem;
-  color: #a84d0c;
+  color: var(--color-orange);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -28,7 +28,7 @@
 
 .heading > a {
   width: fit-content;
-  color: #a84d0c;
+  color: var(--color-orange);
   font-weight: 700;
 }
 

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
       "Regularize seu sobrenome no Brasil mesmo morando no exterior. Entenda inclusão, retirada, artigo 57, documentos e atendimento jurídico à distância.",
     images: [
       {
-        url: "/images/fotoHero.jpeg",
+        url: "/images/fotoHero.jpg",
         alt: "Atendimento da MCDS Marcondes Advocacia para alteração de sobrenome no Brasil",
       },
     ],
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     title: "Alteração de Sobrenome no Brasil | MCDS",
     description:
       "Regularize seu sobrenome no Brasil mesmo morando no exterior, com atendimento jurídico à distância.",
-    images: ["/images/fotoHero.jpeg"],
+    images: ["/images/fotoHero.jpg"],
   },
   robots: {
     index: true,
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#3c2820",
+  themeColor: "#f88123",
 };
 
 interface RootLayoutProps {
