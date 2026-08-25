@@ -122,32 +122,40 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
     const dataPublicacao = formulario.dataPublicacao
       ? new Date(`${formulario.dataPublicacao}:00-03:00`).toISOString()
       : null;
-    const resultado = await salvarArtigoAction({
-      ...formulario,
-      status,
-      dataPublicacao,
-      categoria: formulario.categoria || null,
-      oabAutor: formulario.oabAutor || null,
-      seoTitle: formulario.seoTitle || null,
-      seoDescription: formulario.seoDescription || null,
-      seoCanonical: formulario.seoCanonical || null,
-      palavraChavePrincipal: formulario.palavraChavePrincipal || null,
-    });
+    try {
+      const resultado = await salvarArtigoAction(
+        JSON.stringify({
+          ...formulario,
+          status,
+          dataPublicacao,
+          categoria: formulario.categoria || null,
+          oabAutor: formulario.oabAutor || null,
+          seoTitle: formulario.seoTitle || null,
+          seoDescription: formulario.seoDescription || null,
+          seoCanonical: formulario.seoCanonical || null,
+          palavraChavePrincipal: formulario.palavraChavePrincipal || null,
+        }),
+      );
 
-    setEstado("idle");
-    setMensagem(resultado.mensagem);
-    setHouveErro(!resultado.sucesso);
+      setMensagem(resultado.mensagem);
+      setHouveErro(!resultado.sucesso);
 
-    if (!resultado.sucesso || !resultado.dados) return;
+      if (!resultado.sucesso || !resultado.dados) return;
 
-    const artigoSalvo = resultado.dados.artigo;
-    setFormulario(criarEstadoInicial(artigoSalvo));
-    setSlugFoiEditado(true);
+      const artigoSalvo = resultado.dados.artigo;
+      setFormulario(criarEstadoInicial(artigoSalvo));
+      setSlugFoiEditado(true);
 
-    if (!artigo) {
-      router.replace(`/admin/artigos/${artigoSalvo.id}`);
+      if (!artigo) {
+        router.replace(`/admin/artigos/${artigoSalvo.id}`);
+      }
+      router.refresh();
+    } catch {
+      setMensagem("Não foi possível salvar o artigo. Tente novamente.");
+      setHouveErro(true);
+    } finally {
+      setEstado("idle");
     }
-    router.refresh();
   }
 
   return (

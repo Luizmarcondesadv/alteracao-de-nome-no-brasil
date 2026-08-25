@@ -59,9 +59,20 @@ function validarCamposParaPublicacao(artigo: {
 }
 
 export async function salvarArtigoAction(
-  input: unknown,
+  inputSerializado: string,
 ): Promise<ResultadoAcao<{ artigo: Artigo }>> {
   const { usuario, supabase } = await exigirAdministrador();
+  let input: unknown;
+
+  try {
+    input = JSON.parse(inputSerializado) as unknown;
+  } catch {
+    return {
+      sucesso: false,
+      mensagem: "Os dados do artigo não puderam ser processados.",
+    };
+  }
+
   const validacao = artigoSchema.safeParse(input);
 
   if (!validacao.success) {
