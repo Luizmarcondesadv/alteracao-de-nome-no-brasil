@@ -202,15 +202,13 @@ A Publishable Key foi criada especificamente para uso em aplicações públicas.
 em variável secreta.
 
 13. .ENV
-    Manter:
-    .env.local
-
-fora do Git.
-O .gitignore deve incluir todos os arquivos de ambiente privados.
-Criar apenas:
-.env.example
-
-com variáveis vazias.
+    Manter arquivos locais e qualquer arquivo com secrets fora do Git.
+    O .gitignore deve incluir todos os arquivos de ambiente privados.
+    O arquivo .env versionado pode conter exclusivamente configurações
+    deliberadamente públicas, como Supabase URL, Publishable Key, URLs,
+    telefone e e-mail de contato. Nunca incluir nele Secret Key, service_role,
+    Google Client Secret, senha, token administrativo ou connection string.
+    Manter também .env.example com as variáveis vazias.
 
 14. BANCO DE DADOS
     Ativar:
