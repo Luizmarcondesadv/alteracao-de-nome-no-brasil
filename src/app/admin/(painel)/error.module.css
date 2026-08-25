@@ -1,0 +1,23 @@
+.errorBox {
+  max-width: 40rem;
+  padding: 2rem;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-danger);
+}
+
+.errorBox h1 {
+  margin-bottom: 0.75rem;
+  font-size: 1.8rem;
+}
+
+.errorBox p {
+  color: var(--color-brown-soft);
+}
+
+.errorBox button {
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--color-orange);
+  font-weight: 800;
+}

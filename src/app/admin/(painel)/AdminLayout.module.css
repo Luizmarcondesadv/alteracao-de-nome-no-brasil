@@ -1,0 +1,17 @@
+.shell {
+  min-height: 100vh;
+  background: var(--color-cream);
+}
+
+.main {
+  width: min(100% - 2rem, 88rem);
+  margin-inline: auto;
+  padding: 2.5rem 0 5rem;
+}
+
+@media (min-width: 48rem) {
+  .main {
+    width: min(100% - 4rem, 88rem);
+    padding-top: 3.5rem;
+  }
+}

@@ -1,0 +1,40 @@
+.page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 4rem 0;
+  background: var(--color-brown);
+  color: var(--color-cream);
+  text-align: center;
+}
+
+.page p {
+  margin-bottom: 0.5rem;
+  color: var(--color-orange);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.page h1 {
+  max-width: 16ch;
+  margin: 0 auto 1rem;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  line-height: 1.08;
+}
+
+.page span {
+  display: block;
+  margin-bottom: 1.5rem;
+  color: rgba(245, 239, 230, 0.7);
+}
+
+.page a {
+  display: inline-flex;
+  padding: 0.8rem 1.15rem;
+  border-radius: var(--radius-small);
+  background: var(--color-orange);
+  color: var(--color-brown);
+  font-weight: 800;
+  text-decoration: none;
+}

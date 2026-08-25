@@ -1,0 +1,23 @@
+.badge {
+  display: inline-flex;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-small);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.rascunho {
+  background: rgba(60, 40, 32, 0.1);
+  color: var(--color-brown);
+}
+
+.programado {
+  background: rgba(249, 128, 35, 0.18);
+  color: #8f4008;
+}
+
+.publicado {
+  background: rgba(63, 107, 75, 0.14);
+  color: var(--color-success);
+}

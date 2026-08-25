@@ -1,0 +1,49 @@
+.wrapper {
+  display: grid;
+  gap: 0.45rem;
+  justify-items: start;
+}
+
+.wrapper input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.button {
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-brown);
+  border-radius: var(--radius-small);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--color-orange);
+  background: rgba(249, 128, 35, 0.07);
+}
+
+.compact .button {
+  min-height: 2.2rem;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.7rem;
+}
+
+.message,
+.error {
+  font-size: 0.68rem;
+}
+
+.message {
+  color: var(--color-brown-soft);
+}
+
+.error {
+  color: var(--color-danger);
+}

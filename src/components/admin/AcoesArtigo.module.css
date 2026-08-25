@@ -1,0 +1,43 @@
+.wrapper {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.actions a,
+.actions button {
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-brown);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.actions a:hover,
+.actions button:hover:not(:disabled) {
+  border-color: var(--color-orange);
+}
+
+.actions button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.actions .deleteButton {
+  color: var(--color-danger);
+}
+
+.message {
+  color: var(--color-brown-soft);
+  font-size: 0.65rem;
+}

@@ -1,0 +1,58 @@
+.page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 2rem 1rem;
+  background: var(--color-brown);
+}
+
+.card {
+  width: min(100%, 28rem);
+  padding: 2rem;
+  border-radius: var(--radius-medium);
+  background: var(--color-cream);
+  box-shadow: var(--shadow-soft);
+}
+
+.logo {
+  width: 4.4rem;
+  height: 3.55rem;
+  margin-bottom: 1.5rem;
+  object-fit: cover;
+}
+
+.label {
+  margin-bottom: 0.5rem;
+  color: #a84d0c;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.card h1 {
+  margin-bottom: 0.75rem;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.description {
+  margin-bottom: 1.5rem;
+  color: var(--color-brown-soft);
+}
+
+.alert {
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  border-left: 3px solid var(--color-danger);
+  background: rgba(139, 61, 53, 0.08);
+  color: var(--color-danger);
+  font-size: 0.82rem;
+}
+
+.back {
+  display: block;
+  margin-top: 1.25rem;
+  color: var(--color-brown-soft);
+  font-size: 0.8rem;
+  text-align: center;
+}

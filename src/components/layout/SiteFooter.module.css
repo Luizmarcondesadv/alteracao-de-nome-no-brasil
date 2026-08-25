@@ -1,0 +1,76 @@
+.footer {
+  padding: 4.5rem 0 1.5rem;
+  background: var(--color-brown);
+  color: var(--color-cream);
+}
+
+.grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.footer h2 {
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+}
+
+.office p {
+  margin-bottom: 0.35rem;
+  color: rgba(245, 239, 230, 0.78);
+}
+
+.logo {
+  width: 5rem;
+  height: 4rem;
+  margin-bottom: 1.25rem;
+  object-fit: cover;
+}
+
+.contacts,
+.links {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+.contacts a,
+.links a {
+  color: var(--color-orange);
+}
+
+.links a {
+  display: grid;
+  gap: 0.2rem;
+  text-decoration: none;
+}
+
+.links span {
+  color: rgba(245, 239, 230, 0.72);
+  font-size: 0.9rem;
+}
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(245, 239, 230, 0.15);
+  color: rgba(245, 239, 230, 0.65);
+  font-size: 0.8rem;
+}
+
+.bottom p {
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bottom {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,7 @@
+.next
+node_modules
+CLEAN_CODE.md
+DESIGN.md
+SECURITY.md
+SEO.md
+supabase/migrations/*.sql
