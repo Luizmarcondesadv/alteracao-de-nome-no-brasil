@@ -1,8 +1,8 @@
 create extension if not exists pgcrypto;
-create extension if not exists citext;
+create extension if not exists citext with schema extensions;
 
 create table if not exists public.admin_emails (
-  email citext primary key,
+  email extensions.citext primary key,
   created_at timestamptz not null default now()
 );
 
@@ -12,7 +12,7 @@ on conflict (email) do nothing;
 
 create table if not exists public.administradores (
   user_id uuid primary key references auth.users(id) on delete cascade,
-  email citext not null unique,
+  email extensions.citext not null unique,
   created_at timestamptz not null default now()
 );
 
@@ -29,10 +29,10 @@ begin
   if new.email is not null and exists (
     select 1
     from public.admin_emails
-    where email = lower(new.email)::citext
+    where email = lower(new.email)::extensions.citext
   ) then
     insert into public.administradores (user_id, email)
-    values (new.id, lower(new.email)::citext)
+    values (new.id, lower(new.email)::extensions.citext)
     on conflict (user_id) do update set email = excluded.email;
   end if;
 
@@ -48,10 +48,10 @@ after insert or update of email on auth.users
 for each row execute function public.registrar_admin_autorizado();
 
 insert into public.administradores (user_id, email)
-select users.id, lower(users.email)::citext
+select users.id, lower(users.email)::extensions.citext
 from auth.users as users
 inner join public.admin_emails as permitidos
-  on permitidos.email = lower(users.email)::citext
+  on permitidos.email = lower(users.email)::extensions.citext
 where users.email is not null
 on conflict (user_id) do update set email = excluded.email;
 
@@ -66,7 +66,7 @@ as $$
     select 1
     from public.administradores
     where user_id = auth.uid()
-      and email = lower(coalesce(auth.jwt() ->> 'email', ''))::citext
+      and email = lower(coalesce(auth.jwt() ->> 'email', ''))::extensions.citext
   );
 $$;
 
