@@ -9,7 +9,7 @@
 .hero {
   position: relative;
   min-height: clamp(42rem, 110svh, 54rem);
-  padding: 4.5rem 0 5.5rem;
+  padding: 2.75rem 0 3.5rem;
   overflow: hidden;
   background-image:
     linear-gradient(
@@ -19,7 +19,7 @@
       rgba(83, 43, 20, 0.92) 100%
     ),
     url("/images/fotoHero.jpg");
-  background-position: 57% center;
+  background-position: 57% top;
   background-size: cover;
 }
 
@@ -30,9 +30,20 @@
   gap: 3rem;
 }
 
+.heroDesktopBar {
+  display: none;
+}
+
 .heroContent {
   max-width: 43rem;
   align-self: center;
+}
+
+.heroLogo {
+  width: 6.1rem;
+  height: 4.93rem;
+  margin-bottom: 1.5rem;
+  object-fit: cover;
 }
 
 .eyebrow,
@@ -46,7 +57,8 @@
 
 .hero h1 {
   max-width: 14ch;
-  margin-bottom: 1.25rem;
+  margin-bottom: clamp(17rem, 78vw, 21rem);
+  color: var(--color-cream);
   font-size: clamp(2.25rem, 8.5vw, 4.8rem);
   font-weight: 800;
   letter-spacing: -0.045em;
@@ -737,6 +749,17 @@
     padding-bottom: 6rem;
   }
 
+  .hero {
+    padding-top: 4rem;
+    padding-bottom: 4.5rem;
+    background-position: 50% top;
+  }
+
+  .hero h1 {
+    margin-bottom: clamp(18rem, 34vw, 22rem);
+    font-size: clamp(3.25rem, 7.2vw, 4.25rem);
+  }
+
   .lawyerGrid {
     grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
     align-items: center;
@@ -778,18 +801,80 @@
 @media (min-width: 64rem) {
   .hero {
     min-height: 0;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
     background: var(--color-brown);
   }
 
   .heroGrid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(22rem, 0.85fr);
+    grid-template-columns: minmax(0, 0.95fr) minmax(29rem, 1.05fr);
     align-items: center;
+  }
+
+  .heroDesktopBar {
+    position: absolute;
+    z-index: 2;
+    top: 5rem;
+    right: 0;
+    left: 0;
+    display: flex;
+    min-height: 5.86rem;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .heroDesktopNavigation {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    font-weight: 700;
+  }
+
+  .heroDesktopNavigation > a:not(.heroDesktopCta) {
+    color: var(--color-cream);
+    text-decoration: none;
+  }
+
+  .heroDesktopNavigation > a:not(.heroDesktopCta):hover {
+    color: var(--color-orange);
+  }
+
+  .heroDesktopCta {
+    display: inline-flex;
+    min-height: 2.9rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.05rem;
+    border-radius: var(--radius-small);
+    background: var(--color-orange);
+    color: var(--color-brown);
+    font-size: 0.86rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .hero h1 {
+    margin-bottom: 2.25rem;
+    font-size: clamp(3.8rem, 5.35vw, 4.8rem);
+  }
+
+  .heroLogo {
+    width: 7.25rem;
+    height: 5.86rem;
   }
 
   .heroImageFrame {
     display: block;
-    width: min(100%, 31rem);
+    width: min(100%, 36rem);
+    aspect-ratio: 5 / 6;
     justify-self: end;
+  }
+
+  .heroImage {
+    aspect-ratio: 5 / 6;
+    object-position: 50% 25%;
   }
 
   .heroImageFrame::after {

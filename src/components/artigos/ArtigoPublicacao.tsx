@@ -7,6 +7,7 @@ import { CardArtigo } from "@/components/artigos/CardArtigo";
 import { ConteudoTiptap } from "@/components/artigos/ConteudoTiptap";
 import { Container } from "@/components/ui/Container";
 import { SITE_NAME, SITE_URL } from "@/lib/constants/site";
+import { calcularTempoLeitura } from "@/lib/utils/artigos";
 import { formatarData } from "@/lib/utils/formatarData";
 import { criarLinkWhatsApp } from "@/lib/utils/links";
 import type { Artigo } from "@/types/artigo";
@@ -28,6 +29,7 @@ export function ArtigoPublicacao({
   const imagem =
     artigo.imagemOg || artigo.imagemCapa || `${SITE_URL}/images/fotoHero.jpg`;
   const dataPublicacao = artigo.dataPublicacao ?? artigo.createdAt;
+  const tempoLeitura = calcularTempoLeitura(artigo.conteudo);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -123,6 +125,7 @@ export function ArtigoPublicacao({
                 {formatarData(dataPublicacao)}
               </time>
             </span>
+            {tempoLeitura ? <span>{tempoLeitura} min de leitura</span> : null}
             {artigo.updatedAt !== artigo.createdAt ? (
               <span>
                 Atualizado em{" "}

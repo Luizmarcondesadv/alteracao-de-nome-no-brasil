@@ -45,3 +45,26 @@ export function conteudoPossuiTexto(conteudo: JSONContent): boolean {
 
   return Boolean(conteudo.content?.some(conteudoPossuiTexto));
 }
+
+export function conteudoPossuiImagemSemAlt(conteudo: JSONContent): boolean {
+  if (conteudo.type === "image" && !String(conteudo.attrs?.alt ?? "").trim()) {
+    return true;
+  }
+
+  return Boolean(conteudo.content?.some(conteudoPossuiImagemSemAlt));
+}
+
+function extrairTextoConteudo(conteudo: JSONContent): string {
+  const textoAtual = typeof conteudo.text === "string" ? conteudo.text : "";
+  const textoFilhos =
+    conteudo.content?.map(extrairTextoConteudo).join(" ") ?? "";
+  return `${textoAtual} ${textoFilhos}`.trim();
+}
+
+export function calcularTempoLeitura(conteudo: JSONContent): number {
+  const texto = extrairTextoConteudo(conteudo);
+  if (!texto) return 0;
+
+  const palavras = texto.split(/\s+/u).filter(Boolean).length;
+  return Math.max(1, Math.ceil(palavras / 220));
+}

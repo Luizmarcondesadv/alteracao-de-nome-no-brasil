@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
+import { MenuFlutuante } from "@/components/layout/MenuFlutuante";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppFixo } from "@/components/layout/WhatsAppFixo";
 
 interface PublicLayoutProps {
@@ -11,7 +11,7 @@ interface PublicLayoutProps {
 export default function PublicLayout({ children }: PublicLayoutProps) {
   return (
     <>
-      <SiteHeader />
+      <MenuFlutuante />
       <main>{children}</main>
       <SiteFooter />
       <WhatsAppFixo />

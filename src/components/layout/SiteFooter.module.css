@@ -26,13 +26,6 @@
   font-size: 0.88rem;
 }
 
-.logo {
-  width: 6.5rem;
-  height: 5.25rem;
-  margin-bottom: 1.2rem;
-  object-fit: cover;
-}
-
 .navigation,
 .contact {
   display: flex;

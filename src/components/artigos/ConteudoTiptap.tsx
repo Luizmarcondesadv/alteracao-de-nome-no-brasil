@@ -3,6 +3,7 @@ import Link from "next/link";
 import { createElement, Fragment, type ReactNode } from "react";
 import type { JSONContent } from "@tiptap/core";
 
+import { SITE_URL } from "@/lib/constants/site";
 import { gerarSlug } from "@/lib/utils/gerarSlug";
 import { obterEmbedYoutube, obterUrlSegura } from "@/lib/utils/links";
 
@@ -16,6 +17,44 @@ interface SumarioItem {
   id: string;
   nivel: number;
   texto: string;
+}
+
+const classesAlinhamentoTexto: Record<string, string> = {
+  left: styles.textLeft,
+  center: styles.textCenter,
+  right: styles.textRight,
+};
+
+const classesTamanhoMidia: Record<string, string> = {
+  compacto: styles.mediaCompact,
+  medio: styles.mediaMedium,
+  amplo: styles.mediaWide,
+};
+
+const classesAlinhamentoMidia: Record<string, string> = {
+  esquerda: styles.mediaLeft,
+  centro: styles.mediaCenter,
+  direita: styles.mediaRight,
+};
+
+const classesCorEditorial: Record<string, string> = {
+  laranja: styles.textOrange,
+  marrom: styles.textBrown,
+  suave: styles.textMuted,
+};
+
+function obterClasseMidia(no: JSONContent): string {
+  const tamanho = String(no.attrs?.tamanho ?? "amplo");
+  const alinhamento = String(no.attrs?.alinhamento ?? "centro");
+  return [
+    styles.mediaBlock,
+    classesTamanhoMidia[tamanho] ?? styles.mediaWide,
+    classesAlinhamentoMidia[alinhamento] ?? styles.mediaCenter,
+  ].join(" ");
+}
+
+function obterClasseAlinhamento(no: JSONContent): string | undefined {
+  return classesAlinhamentoTexto[String(no.attrs?.textAlign ?? "")];
 }
 
 function extrairTexto(no: JSONContent): string {
@@ -62,6 +101,16 @@ function aplicarMarcas(
       return <em key={markKey}>{marcado}</em>;
     }
 
+    if (marca.type === "destaqueEditorial") {
+      const classe =
+        classesCorEditorial[String(marca.attrs?.cor ?? "")] ?? undefined;
+      return (
+        <span className={classe} key={markKey}>
+          {marcado}
+        </span>
+      );
+    }
+
     if (marca.type === "strike") {
       return <s key={markKey}>{marcado}</s>;
     }
@@ -78,8 +127,7 @@ function aplicarMarcas(
 
       const isRelative = href.startsWith("/");
       const isExternal =
-        !isRelative &&
-        new URL(href).origin !== "https://alteracaodenomenobrasil.com.br";
+        !isRelative && new URL(href).origin !== new URL(SITE_URL).origin;
       if (!isExternal) {
         const internalHref = isRelative
           ? href
@@ -119,12 +167,20 @@ function renderizarNo(
     case "doc":
       return <Fragment key={key}>{filhos}</Fragment>;
     case "paragraph":
-      return <p key={key}>{filhos?.length ? filhos : <br />}</p>;
+      return (
+        <p className={obterClasseAlinhamento(no)} key={key}>
+          {filhos?.length ? filhos : <br />}
+        </p>
+      );
     case "heading": {
       const nivel = Math.min(Math.max(Number(no.attrs?.level ?? 2), 2), 4);
       const texto = extrairTexto(no);
       const id = `${gerarSlug(texto) || "secao"}-${indiceRaiz ?? key}`;
-      return createElement(`h${nivel}`, { id, key }, filhos);
+      return createElement(
+        `h${nivel}`,
+        { className: obterClasseAlinhamento(no), id, key },
+        filhos,
+      );
     }
     case "bulletList":
       return <ul key={key}>{filhos}</ul>;
@@ -146,7 +202,7 @@ function renderizarNo(
       const src = obterUrlSegura(String(no.attrs?.src ?? ""));
       if (!src) return null;
       return (
-        <figure key={key}>
+        <figure className={obterClasseMidia(no)} key={key}>
           <Image
             src={src}
             alt={String(no.attrs?.alt ?? "")}
@@ -164,7 +220,10 @@ function renderizarNo(
       const src = obterEmbedYoutube(String(no.attrs?.src ?? ""));
       if (!src) return null;
       return (
-        <div className={styles.videoWrapper} key={key}>
+        <div
+          className={`${styles.videoWrapper} ${obterClasseMidia(no)}`}
+          key={key}
+        >
           <iframe
             src={src}
             title={String(no.attrs?.title ?? "Vídeo do YouTube")}

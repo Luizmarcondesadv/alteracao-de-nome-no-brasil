@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { JSONContent } from "@tiptap/core";
 
 import { salvarArtigoAction } from "@/app/admin/(painel)/artigos/actions";
@@ -11,6 +11,10 @@ import { EditorTiptap } from "@/components/admin/EditorTiptap";
 import { StatusArtigoBadge } from "@/components/admin/StatusArtigoBadge";
 import { UploadImagem } from "@/components/admin/UploadImagem";
 import { SITE_URL } from "@/lib/constants/site";
+import {
+  artigoEstaDisponivelPublicamente,
+  conteudoPossuiTexto,
+} from "@/lib/utils/artigos";
 import { gerarSlug } from "@/lib/utils/gerarSlug";
 import type { Artigo, StatusArtigo } from "@/types/artigo";
 
@@ -62,6 +66,11 @@ function formatarParaInput(data: string | null): string {
 }
 
 function criarEstadoInicial(artigo?: Artigo): EstadoFormulario {
+  const status =
+    artigo?.status === "programado" && artigoEstaDisponivelPublicamente(artigo)
+      ? "publicado"
+      : (artigo?.status ?? "rascunho");
+
   return {
     id: artigo?.id,
     titulo: artigo?.titulo ?? "",
@@ -78,7 +87,7 @@ function criarEstadoInicial(artigo?: Artigo): EstadoFormulario {
     seoDescription: artigo?.seoDescription ?? "",
     seoCanonical: artigo?.seoCanonical ?? "",
     palavraChavePrincipal: artigo?.palavraChavePrincipal ?? "",
-    status: artigo?.status ?? "rascunho",
+    status,
     dataPublicacao: formatarParaInput(artigo?.dataPublicacao ?? null),
   };
 }
@@ -92,12 +101,25 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
   const [estado, setEstado] = useState<"idle" | "saving">("idle");
   const [mensagem, setMensagem] = useState("");
   const [houveErro, setHouveErro] = useState(false);
+  const [temAlteracoes, setTemAlteracoes] = useState(false);
+
+  useEffect(() => {
+    function confirmarSaida(event: BeforeUnloadEvent) {
+      if (!temAlteracoes) return;
+      event.preventDefault();
+    }
+
+    window.addEventListener("beforeunload", confirmarSaida);
+    return () => window.removeEventListener("beforeunload", confirmarSaida);
+  }, [temAlteracoes]);
 
   function atualizarCampo<K extends keyof EstadoFormulario>(
     campo: K,
     valor: EstadoFormulario[K],
   ) {
     setFormulario((atual) => ({ ...atual, [campo]: valor }));
+    setTemAlteracoes(true);
+    setMensagem("");
   }
 
   function atualizarTitulo(titulo: string) {
@@ -106,6 +128,8 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
       titulo,
       slug: slugFoiEditado ? atual.slug : gerarSlug(titulo),
     }));
+    setTemAlteracoes(true);
+    setMensagem("");
   }
 
   async function salvar(status: StatusArtigo) {
@@ -145,6 +169,7 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
       const artigoSalvo = resultado.dados.artigo;
       setFormulario(criarEstadoInicial(artigoSalvo));
       setSlugFoiEditado(true);
+      setTemAlteracoes(false);
 
       if (!artigo) {
         router.replace(`/admin/artigos/${artigoSalvo.id}`);
@@ -157,6 +182,20 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
       setEstado("idle");
     }
   }
+
+  const itensPublicacao = [
+    { label: "Título definido", pronto: Boolean(formulario.titulo.trim()) },
+    { label: "Resumo preenchido", pronto: Boolean(formulario.resumo.trim()) },
+    {
+      label: "Conteúdo escrito",
+      pronto: conteudoPossuiTexto(formulario.conteudo),
+    },
+    {
+      label: "Capa acessível",
+      pronto:
+        !formulario.imagemCapa || Boolean(formulario.imagemCapaAlt.trim()),
+    },
+  ];
 
   return (
     <div className={styles.formPage}>
@@ -173,6 +212,12 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
           ) : null}
         </div>
         <div className={styles.headerActions}>
+          <span
+            className={styles.saveState}
+            data-dirty={temAlteracoes ? "true" : "false"}
+          >
+            {temAlteracoes ? "Alterações não salvas" : "Tudo salvo"}
+          </span>
           {formulario.id ? (
             <Link
               href={`/admin/artigos/${formulario.id}/preview`}
@@ -207,6 +252,9 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
               maxLength={180}
               placeholder="Título claro e específico do artigo"
             />
+            <span className={styles.counter}>
+              {formulario.titulo.length}/180
+            </span>
             <label htmlFor="slug">URL do artigo</label>
             <div className={styles.slugInput}>
               <span>/artigos/</span>
@@ -275,9 +323,11 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
                     atualizarCampo("seoTitle", event.target.value)
                   }
                   placeholder={formulario.titulo || "Título do artigo"}
+                  maxLength={70}
                 />
                 <span className={styles.counter}>
-                  {formulario.seoTitle.length} caracteres · referência: 45–65
+                  {formulario.seoTitle.length}/70 caracteres · recomendado:
+                  45–65
                 </span>
               </div>
               <div>
@@ -303,10 +353,10 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
                 formulario.resumo || "Descrição do resultado no Google"
               }
               rows={3}
-              maxLength={400}
+              maxLength={170}
             />
             <span className={styles.counter}>
-              {formulario.seoDescription.length} caracteres · referência:
+              {formulario.seoDescription.length}/170 caracteres · recomendado:
               130–160
             </span>
             <label htmlFor="canonical">Canonical avançado</label>
@@ -384,10 +434,28 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
                 {mensagem}
               </p>
             ) : null}
+            <div className={styles.publishChecklist}>
+              <strong>Revisão antes de publicar</strong>
+              <ul>
+                {itensPublicacao.map((item) => (
+                  <li
+                    data-ready={item.pronto ? "true" : "false"}
+                    key={item.label}
+                  >
+                    <span aria-hidden="true">{item.pronto ? "✓" : "○"}</span>
+                    {item.label}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
 
           <section className={styles.panel}>
             <h2>Imagem de capa</h2>
+            <p className={styles.fieldHint}>
+              Recomendada: 1600 × 900, com o assunto principal próximo ao centro
+              da imagem.
+            </p>
             {formulario.imagemCapa ? (
               <Image
                 className={styles.imagePreview}
@@ -422,6 +490,7 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
               onChange={(event) =>
                 atualizarCampo("imagemCapaAlt", event.target.value)
               }
+              maxLength={300}
               placeholder="Descreva o que aparece na imagem"
             />
           </section>
@@ -429,7 +498,8 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
           <section className={styles.panel}>
             <h2>Imagem social</h2>
             <p className={styles.fieldHint}>
-              Recomendada: 1200 × 630. Se ficar vazia, será usada a capa.
+              Recomendada: 1200 × 630, formato WEBP ou AVIF. Se ficar vazia,
+              será usada a capa.
             </p>
             {formulario.imagemOg ? (
               <Image
@@ -464,12 +534,20 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
             <label htmlFor="category">Categoria</label>
             <input
               id="category"
+              list="article-categories"
               value={formulario.categoria}
               onChange={(event) =>
                 atualizarCampo("categoria", event.target.value)
               }
               placeholder="Ex.: Documentos"
             />
+            <datalist id="article-categories">
+              <option value="Alteração de sobrenome" />
+              <option value="Documentos brasileiros" />
+              <option value="Casamento no exterior" />
+              <option value="Divórcio no exterior" />
+              <option value="Registro Civil" />
+            </datalist>
             <label htmlFor="author">Autor</label>
             <input
               id="author"

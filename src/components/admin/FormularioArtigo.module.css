@@ -58,6 +58,24 @@
   opacity: 0.55;
 }
 
+.headerActions .saveState {
+  min-height: 2.15rem;
+  align-self: center;
+  padding: 0.35rem 0.6rem;
+  border-color: rgba(63, 107, 75, 0.28);
+  background: rgba(63, 107, 75, 0.08);
+  color: var(--color-success);
+  cursor: default;
+  font-size: 0.67rem;
+  opacity: 1;
+}
+
+.headerActions .saveState[data-dirty="true"] {
+  border-color: rgba(248, 129, 35, 0.45);
+  background: rgba(248, 129, 35, 0.1);
+  color: var(--color-brown);
+}
+
 .editorLayout {
   display: grid;
   gap: 1.25rem;
@@ -222,6 +240,41 @@
 .headerActions button:disabled {
   cursor: wait;
   opacity: 0.55;
+}
+
+.publishChecklist {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.publishChecklist > strong {
+  font-size: 0.73rem;
+}
+
+.publishChecklist ul {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 0.65rem 0 0;
+  list-style: none;
+}
+
+.publishChecklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-brown-soft);
+  font-size: 0.7rem;
+}
+
+.publishChecklist li[data-ready="true"] span {
+  color: var(--color-success);
+  font-weight: 900;
+}
+
+.publishChecklist li[data-ready="false"] span {
+  color: var(--color-orange);
 }
 
 .successMessage,

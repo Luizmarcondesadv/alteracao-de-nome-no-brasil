@@ -19,7 +19,23 @@ const tiposNosPermitidos = new Set([
   "image",
   "youtube",
 ]);
-const tiposMarcasPermitidas = new Set(["bold", "italic", "link"]);
+const tiposMarcasPermitidas = new Set([
+  "bold",
+  "italic",
+  "link",
+  "destaqueEditorial",
+]);
+const tamanhosMidiaPermitidos = new Set(["compacto", "medio", "amplo"]);
+const alinhamentosMidiaPermitidos = new Set(["esquerda", "centro", "direita"]);
+const alinhamentosTextoPermitidos = new Set(["left", "center", "right"]);
+const coresEditoriaisPermitidas = new Set(["laranja", "marrom", "suave"]);
+
+function atributoOpcionalEhPermitido(
+  valor: unknown,
+  permitidos: Set<string>,
+): boolean {
+  return valor == null || (typeof valor === "string" && permitidos.has(valor));
+}
 
 function imagemPertenceAoStorage(url: string): boolean {
   try {
@@ -55,11 +71,58 @@ function conteudoTiptapEhSeguro(valor: unknown): boolean {
   if (no.type === "image") {
     const src = no.attrs?.src;
     if (typeof src !== "string" || !imagemPertenceAoStorage(src)) return false;
+    if (no.attrs?.alt != null && typeof no.attrs.alt !== "string") return false;
+    if (
+      no.attrs?.title != null &&
+      (typeof no.attrs.title !== "string" || no.attrs.title.length > 300)
+    ) {
+      return false;
+    }
+    if (
+      !atributoOpcionalEhPermitido(
+        no.attrs?.tamanho,
+        tamanhosMidiaPermitidos,
+      ) ||
+      !atributoOpcionalEhPermitido(
+        no.attrs?.alinhamento,
+        alinhamentosMidiaPermitidos,
+      )
+    ) {
+      return false;
+    }
   }
 
   if (no.type === "youtube") {
     const src = no.attrs?.src;
     if (typeof src !== "string" || !obterEmbedYoutube(src)) return false;
+    if (
+      no.attrs?.title != null &&
+      (typeof no.attrs.title !== "string" || no.attrs.title.length > 180)
+    ) {
+      return false;
+    }
+    if (
+      !atributoOpcionalEhPermitido(
+        no.attrs?.tamanho,
+        tamanhosMidiaPermitidos,
+      ) ||
+      !atributoOpcionalEhPermitido(
+        no.attrs?.alinhamento,
+        alinhamentosMidiaPermitidos,
+      )
+    ) {
+      return false;
+    }
+  }
+
+  if (
+    ["paragraph", "heading"].includes(no.type) &&
+    !atributoOpcionalEhPermitido(
+      no.attrs?.textAlign,
+      alinhamentosTextoPermitidos,
+    )
+  ) {
+    return false;
   }
 
   const possuiMarcaInsegura = no.marks?.some((marca) => {
@@ -68,6 +131,12 @@ function conteudoTiptapEhSeguro(valor: unknown): boolean {
       !tiposMarcasPermitidas.has(marca.type)
     ) {
       return true;
+    }
+    if (marca.type === "destaqueEditorial") {
+      return !atributoOpcionalEhPermitido(
+        marca.attrs?.cor,
+        coresEditoriaisPermitidas,
+      );
     }
     if (marca.type !== "link") return false;
     const href = marca.attrs?.href;
@@ -125,8 +194,8 @@ export const artigoSchema = z.object({
   categoria: textoOpcional,
   autor: z.string().trim().max(120),
   oabAutor: textoOpcional,
-  seoTitle: textoOpcional,
-  seoDescription: z.string().trim().max(400).nullable().optional(),
+  seoTitle: z.string().trim().max(70).nullable().optional(),
+  seoDescription: z.string().trim().max(170).nullable().optional(),
   seoCanonical: canonicalSchema,
   palavraChavePrincipal: textoOpcional,
   status: z.enum([

@@ -3,6 +3,7 @@
 import { useId, useState, type ChangeEvent } from "react";
 
 import { uploadImagemAction } from "@/app/admin/(painel)/artigos/actions";
+import { MAX_UPLOAD_SIZE } from "@/lib/constants/site";
 
 import styles from "./UploadImagem.module.css";
 
@@ -27,27 +28,54 @@ export function UploadImagem({
     const arquivo = event.target.files?.[0];
     if (!arquivo) return;
 
-    setEstado("uploading");
-    setMensagem("Upload em andamento...");
-    const formData = new FormData();
-    formData.append("arquivo", arquivo);
-    const resultado = await uploadImagemAction(formData);
-
-    if (!resultado.sucesso || !resultado.dados) {
+    const tiposPermitidos = new Set([
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/avif",
+    ]);
+    if (!tiposPermitidos.has(arquivo.type)) {
       setEstado("error");
-      setMensagem(resultado.mensagem);
+      setMensagem("Use uma imagem JPEG, PNG, WEBP ou AVIF.");
+      event.target.value = "";
+      return;
+    }
+    if (arquivo.size <= 0 || arquivo.size > MAX_UPLOAD_SIZE) {
+      setEstado("error");
+      setMensagem("A imagem deve possuir no máximo 8 MB.");
       event.target.value = "";
       return;
     }
 
-    onUpload(resultado.dados.url);
-    setEstado("done");
-    setMensagem("Upload concluído.");
-    event.target.value = "";
+    setEstado("uploading");
+    setMensagem("Upload em andamento...");
+    const formData = new FormData();
+    formData.append("arquivo", arquivo);
+    try {
+      const resultado = await uploadImagemAction(formData);
+
+      if (!resultado.sucesso || !resultado.dados) {
+        setEstado("error");
+        setMensagem(resultado.mensagem);
+        return;
+      }
+
+      onUpload(resultado.dados.url);
+      setEstado("done");
+      setMensagem(`${arquivo.name} enviado com sucesso.`);
+    } catch {
+      setEstado("error");
+      setMensagem("Não foi possível enviar a imagem. Tente novamente.");
+    } finally {
+      event.target.value = "";
+    }
   }
 
   return (
-    <div className={`${styles.wrapper} ${compact ? styles.compact : ""}`}>
+    <div
+      className={`${styles.wrapper} ${compact ? styles.compact : ""}`}
+      aria-busy={estado === "uploading"}
+    >
       <label className={styles.button} htmlFor={inputId}>
         {estado === "uploading" ? "Enviando imagem..." : label}
       </label>

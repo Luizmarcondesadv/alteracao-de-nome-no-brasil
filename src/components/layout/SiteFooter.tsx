@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRightIcon, MailIcon, MapPinIcon, StarIcon } from "lucide-react";
 
@@ -27,13 +26,6 @@ export function SiteFooter() {
       <Container>
         <div className={styles.grid}>
           <section className={styles.brand} aria-labelledby="footer-office">
-            <Image
-              className={styles.logo}
-              src="/images/logo-mcds.jpeg"
-              alt="MCDS Marcondes Advocacia"
-              width={188}
-              height={152}
-            />
             <h2 id="footer-office">MCDS Marcondes Advocacia</h2>
             <p>
               Atendimento jurídico para brasileiros residentes no exterior, com

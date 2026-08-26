@@ -219,7 +219,9 @@
 .articleCover {
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
   max-height: 42rem;
+  border-radius: var(--radius-medium);
   object-fit: cover;
 }
 
@@ -283,6 +285,15 @@
   margin-bottom: 1.35rem;
 }
 
+.richContent strong {
+  color: var(--color-brown);
+  font-weight: 800;
+}
+
+.richContent em {
+  font-style: italic;
+}
+
 .richContent ul,
 .richContent ol {
   display: grid;
@@ -322,6 +333,7 @@
 .richContent figure img {
   width: 100%;
   height: auto;
+  border-radius: var(--radius-small);
 }
 
 .richContent figcaption {
@@ -338,6 +350,61 @@
   overflow: hidden;
   border-radius: var(--radius-small);
   background: var(--color-brown);
+}
+
+.mediaBlock {
+  width: 100%;
+}
+
+.mediaCompact {
+  max-width: 22rem;
+}
+
+.mediaMedium {
+  max-width: 34rem;
+}
+
+.mediaWide {
+  max-width: 100%;
+}
+
+.mediaLeft {
+  margin-right: auto !important;
+  margin-left: 0 !important;
+}
+
+.mediaCenter {
+  margin-right: auto !important;
+  margin-left: auto !important;
+}
+
+.mediaRight {
+  margin-right: 0 !important;
+  margin-left: auto !important;
+}
+
+.textLeft {
+  text-align: left;
+}
+
+.textCenter {
+  text-align: center;
+}
+
+.textRight {
+  text-align: right;
+}
+
+.textOrange {
+  color: var(--color-orange);
+}
+
+.textBrown {
+  color: var(--color-brown);
+}
+
+.textMuted {
+  color: var(--color-brown-soft);
 }
 
 .videoWrapper iframe {
@@ -397,6 +464,14 @@
 @media (min-width: 42rem) {
   .articlesGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 41.999rem) {
+  .mediaCompact,
+  .mediaMedium,
+  .mediaWide {
+    max-width: 100%;
   }
 }
 

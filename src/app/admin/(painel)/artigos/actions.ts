@@ -6,7 +6,12 @@ import { revalidatePath, revalidateTag } from "next/cache";
 
 import { exigirAdministrador } from "@/lib/auth/admin";
 import { ARTIGOS_BUCKET, MAX_UPLOAD_SIZE } from "@/lib/constants/site";
-import { conteudoPossuiTexto, mapearArtigoDoBanco } from "@/lib/utils/artigos";
+import {
+  artigoEstaDisponivelPublicamente,
+  conteudoPossuiImagemSemAlt,
+  conteudoPossuiTexto,
+  mapearArtigoDoBanco,
+} from "@/lib/utils/artigos";
 import { gerarSlug } from "@/lib/utils/gerarSlug";
 import { artigoSchema } from "@/lib/validators/artigo";
 import type { Artigo, ArtigoBanco, StatusArtigo } from "@/types/artigo";
@@ -23,6 +28,32 @@ const MIME_EXTENSOES: Record<string, string> = {
   "image/webp": "webp",
   "image/avif": "avif",
 };
+
+async function arquivoPossuiAssinaturaValida(
+  arquivo: File,
+  mime: string,
+): Promise<boolean> {
+  const bytes = new Uint8Array(await arquivo.slice(0, 32).arrayBuffer());
+  const corresponde = (...assinatura: number[]) =>
+    assinatura.every((byte, indice) => bytes[indice] === byte);
+
+  if (mime === "image/jpeg") return corresponde(0xff, 0xd8, 0xff);
+  if (mime === "image/png") {
+    return corresponde(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a);
+  }
+  if (mime === "image/webp") {
+    return (
+      String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" &&
+      String.fromCharCode(...bytes.slice(8, 12)) === "WEBP"
+    );
+  }
+  if (mime === "image/avif") {
+    const cabecalho = String.fromCharCode(...bytes);
+    return cabecalho.includes("ftyp") && /avif|avis/u.test(cabecalho);
+  }
+
+  return false;
+}
 
 function revalidarConteudo(slug?: string) {
   revalidateTag("artigos", "max");
@@ -54,6 +85,9 @@ function validarCamposParaPublicacao(artigo: {
   }
   if (artigo.imagemCapa && !artigo.imagemCapaAlt.trim()) {
     return "Informe o texto alternativo da imagem de capa.";
+  }
+  if (conteudoPossuiImagemSemAlt(artigo.conteudo)) {
+    return "Preencha o texto alternativo de todas as imagens do conteúdo.";
   }
   return null;
 }
@@ -104,18 +138,6 @@ export async function salvarArtigoAction(
   }
 
   let dataPublicacao: string | null = null;
-  if (dados.status === "programado") {
-    if (
-      !dados.dataPublicacao ||
-      new Date(dados.dataPublicacao).getTime() <= Date.now()
-    ) {
-      return {
-        sucesso: false,
-        mensagem: "Escolha uma data futura para programar o artigo.",
-      };
-    }
-    dataPublicacao = dados.dataPublicacao;
-  }
 
   const { data: artigoAtualData, error: artigoAtualError } = dados.id
     ? await supabase
@@ -136,9 +158,33 @@ export async function salvarArtigoAction(
     ? mapearArtigoDoBanco(artigoAtualData as ArtigoBanco)
     : null;
 
+  if (dados.status === "programado") {
+    const horarioEscolhido = dados.dataPublicacao
+      ? new Date(dados.dataPublicacao).getTime()
+      : Number.NaN;
+    const mantendoAgendamentoJaEfetivado =
+      artigoAtual?.status === "programado" &&
+      artigoAtual.dataPublicacao != null &&
+      new Date(artigoAtual.dataPublicacao).getTime() === horarioEscolhido &&
+      horarioEscolhido <= Date.now();
+
+    if (
+      !dados.dataPublicacao ||
+      (!mantendoAgendamentoJaEfetivado && horarioEscolhido <= Date.now())
+    ) {
+      return {
+        sucesso: false,
+        mensagem: "Escolha uma data futura para programar o artigo.",
+      };
+    }
+    dataPublicacao = dados.dataPublicacao;
+  }
+
   if (dados.status === "publicado") {
     dataPublicacao =
-      artigoAtual?.status === "publicado" && artigoAtual.dataPublicacao
+      artigoAtual &&
+      artigoEstaDisponivelPublicamente(artigoAtual) &&
+      artigoAtual.dataPublicacao
         ? artigoAtual.dataPublicacao
         : new Date().toISOString();
   }
@@ -333,6 +379,13 @@ export async function uploadImagemAction(
     return {
       sucesso: false,
       mensagem: "A imagem deve possuir no máximo 8 MB.",
+    };
+  }
+
+  if (!(await arquivoPossuiAssinaturaValida(arquivo, arquivo.type))) {
+    return {
+      sucesso: false,
+      mensagem: "O conteúdo do arquivo não corresponde a uma imagem válida.",
     };
   }
 
