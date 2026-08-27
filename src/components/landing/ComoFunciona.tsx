@@ -21,7 +21,7 @@ const etapas = [
   {
     titulo: "Procedimento no Brasil",
     texto:
-      "Depois da contratação, você assina digitalmente a procuração pública. Preparamos o requerimento, acompanhamos o Registro Civil e solicitamos a certidão atualizada.",
+      "Depois da contratação, providenciamos a procuração e preparamos o requerimento. Acompanhamos o Registro Civil e solicitamos a certidão atualizada.",
   },
 ];
 

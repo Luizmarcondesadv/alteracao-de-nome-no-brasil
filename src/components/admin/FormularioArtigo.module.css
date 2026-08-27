@@ -305,6 +305,22 @@
   object-fit: cover;
 }
 
+.socialPreview {
+  margin-top: 0.8rem;
+}
+
+.socialPreview .imagePreview {
+  aspect-ratio: 1200 / 630;
+  margin-bottom: 0.35rem;
+}
+
+.socialPreview span {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: var(--color-brown-soft);
+  font-size: 0.67rem;
+}
+
 .removeImage {
   margin-top: 0.65rem;
   padding: 0;

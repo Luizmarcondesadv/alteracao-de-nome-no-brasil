@@ -334,6 +334,19 @@
   width: 100%;
   height: auto;
   border-radius: var(--radius-small);
+  object-fit: cover;
+}
+
+.imageHorizontal img {
+  aspect-ratio: 16 / 9;
+}
+
+.imageVertical img {
+  aspect-ratio: 3 / 4;
+}
+
+.imageSquare img {
+  aspect-ratio: 1;
 }
 
 .richContent figcaption {

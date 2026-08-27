@@ -8,8 +8,10 @@ import { X } from "lucide-react";
 import type { PainelEditor } from "@/components/admin/BarraFerramentasEditor";
 import {
   ALINHAMENTOS_MIDIA,
+  FORMATOS_IMAGEM,
   TAMANHOS_MIDIA,
   type AlinhamentoMidia,
+  type FormatoImagem,
   type TamanhoMidia,
 } from "@/components/admin/extensoesEditor";
 import { obterEmbedYoutube, obterUrlSegura } from "@/lib/utils/links";
@@ -27,6 +29,7 @@ interface EstadoImagem {
   url: string;
   alt: string;
   legenda: string;
+  formato: FormatoImagem;
   tamanho: TamanhoMidia;
   alinhamento: AlinhamentoMidia;
   editando: boolean;
@@ -41,9 +44,16 @@ interface EstadoYoutube {
 }
 
 const ROTULOS_TAMANHO: Record<TamanhoMidia, string> = {
-  compacto: "Compacto",
-  medio: "Médio",
-  amplo: "Largura do texto",
+  compacto: "Compacta — até 352 px",
+  medio: "Média — até 544 px",
+  amplo: "Grande — largura do texto",
+};
+
+const ROTULOS_FORMATO: Record<FormatoImagem, string> = {
+  original: "Original — sem corte",
+  horizontal: "Horizontal — 16:9",
+  vertical: "Vertical — 3:4",
+  quadrado: "Quadrada — 1:1",
 };
 
 const ROTULOS_ALINHAMENTO: Record<AlinhamentoMidia, string> = {
@@ -59,6 +69,9 @@ function criarEstadoImagem(editor: Editor): EstadoImagem {
     url: String(atributos.src ?? ""),
     alt: String(atributos.alt ?? ""),
     legenda: String(atributos.title ?? ""),
+    formato: FORMATOS_IMAGEM.includes(atributos.formato)
+      ? atributos.formato
+      : "original",
     tamanho: TAMANHOS_MIDIA.includes(atributos.tamanho)
       ? atributos.tamanho
       : "amplo",
@@ -149,6 +162,7 @@ export function PainelInsercaoEditor({
       src: imagem.url,
       alt: imagem.alt.trim(),
       title: imagem.legenda.trim() || null,
+      formato: imagem.formato,
       tamanho: imagem.tamanho,
       alinhamento: imagem.alinhamento,
     };
@@ -311,6 +325,27 @@ export function PainelInsercaoEditor({
             maxLength={300}
             placeholder="Fonte, contexto ou explicação da imagem"
           />
+          <div className={styles.mediaOptions}>
+            <div>
+              <label htmlFor="editor-image-format">Formato da imagem</label>
+              <select
+                id="editor-image-format"
+                value={imagem.formato}
+                onChange={(event) =>
+                  setImagem((atual) => ({
+                    ...atual,
+                    formato: event.target.value as FormatoImagem,
+                  }))
+                }
+              >
+                {FORMATOS_IMAGEM.map((valor) => (
+                  <option value={valor} key={valor}>
+                    {ROTULOS_FORMATO[valor]}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
           <OpcoesMidia
             prefixo="image"
             tamanho={imagem.tamanho}
@@ -322,6 +357,10 @@ export function PainelInsercaoEditor({
               setImagem((atual) => ({ ...atual, alinhamento }))
             }
           />
+          <p className={styles.mediaHelp}>
+            O formato define o recorte. O tamanho define a largura com que a
+            imagem aparecerá no artigo.
+          </p>
           <div className={styles.panelActions}>
             <button type="button" onClick={confirmarImagem}>
               {imagem.editando ? "Atualizar imagem" : "Inserir no artigo"}

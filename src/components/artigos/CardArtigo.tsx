@@ -11,7 +11,7 @@ interface CardArtigoProps {
 }
 
 export function CardArtigo({ artigo }: CardArtigoProps) {
-  const imagem = artigo.imagemCapa ?? "/images/fotoHero.jpg";
+  const imagem = artigo.imagemCapa ?? "/images/fotohero.webp";
   const alt = artigo.imagemCapa
     ? artigo.imagemCapaAlt
     : "Atendimento jurídico da MCDS Marcondes Advocacia";

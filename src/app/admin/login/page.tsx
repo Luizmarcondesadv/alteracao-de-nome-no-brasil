@@ -31,7 +31,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
       <section className={styles.card}>
         <Image
           className={styles.logo}
-          src="/images/logo-mcds.jpeg"
+          src="/images/logo-mcds.webp"
           alt="MCDS Marcondes Advocacia"
           width={157}
           height={127}

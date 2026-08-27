@@ -3,8 +3,9 @@ import { ArrowUpRightIcon, MailIcon, MapPinIcon, StarIcon } from "lucide-react";
 
 import { LinkRastreavel } from "@/components/analytics/LinkRastreavel";
 import {
+  FacebookIcon,
   GoogleIcon,
-  LinkedInIcon,
+  InstagramIcon,
   WhatsAppIcon,
 } from "@/components/icons/BrandIcons";
 import { Container } from "@/components/ui/Container";
@@ -13,8 +14,10 @@ import {
   CASAMENTO_EXTERIOR_URL,
   CONTACT_EMAIL,
   DIVORCIO_EXTERIOR_URL,
+  FACEBOOK_URL,
   GOOGLE_REVIEWS_URL,
-  LINKEDIN_URL,
+  INSTAGRAM_URL,
+  WHATSAPP_DISPLAY,
 } from "@/lib/constants/site";
 import { criarLinkWhatsApp } from "@/lib/utils/links";
 
@@ -72,7 +75,7 @@ export function SiteFooter() {
               rel="noopener noreferrer"
             >
               <WhatsAppIcon />
-              <span>Conversar pelo WhatsApp</span>
+              <span>WhatsApp: {WHATSAPP_DISPLAY}</span>
             </LinkRastreavel>
             <p>
               <MapPinIcon aria-hidden="true" size={19} />
@@ -84,13 +87,22 @@ export function SiteFooter() {
             <h2 id="footer-social">Conecte-se</h2>
             <div className={styles.socialLinks}>
               <a
-                href={LINKEDIN_URL}
+                href={FACEBOOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn de Luiz Fernando Marcondes"
-                title="LinkedIn"
+                aria-label="Facebook de Luiz Fernando Marcondes"
+                title="Facebook"
               >
-                <LinkedInIcon />
+                <FacebookIcon />
+              </a>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram de Luiz Fernando Marcondes"
+                title="Instagram"
+              >
+                <InstagramIcon />
               </a>
               <a
                 href={GOOGLE_REVIEWS_URL}

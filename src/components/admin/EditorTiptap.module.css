@@ -181,6 +181,13 @@
   gap: 0.35rem;
 }
 
+.mediaHelp {
+  margin: 0.2rem 0 0;
+  color: var(--color-brown-soft);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
 .panelActions {
   display: flex;
   flex-wrap: wrap;
@@ -299,6 +306,19 @@
   margin-top: 1.5rem;
   margin-bottom: 1.5rem;
   border-radius: var(--radius-small);
+  object-fit: cover;
+}
+
+.editorArea img[data-formato="horizontal"] {
+  aspect-ratio: 16 / 9;
+}
+
+.editorArea img[data-formato="vertical"] {
+  aspect-ratio: 3 / 4;
+}
+
+.editorArea img[data-formato="quadrado"] {
+  aspect-ratio: 1;
 }
 
 .editorArea img[data-tamanho="compacto"] {

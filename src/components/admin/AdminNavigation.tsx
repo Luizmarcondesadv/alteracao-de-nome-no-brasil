@@ -15,7 +15,7 @@ export function AdminNavigation({ email }: AdminNavigationProps) {
       <div className={styles.inner}>
         <Link className={styles.brand} href="/admin">
           <Image
-            src="/images/logo-mcds.jpeg"
+            src="/images/logo-mcds.webp"
             alt="MCDS"
             width={94}
             height={76}

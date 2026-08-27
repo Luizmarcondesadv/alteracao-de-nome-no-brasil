@@ -185,6 +185,7 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
 
   const itensPublicacao = [
     { label: "Título definido", pronto: Boolean(formulario.titulo.trim()) },
+    { label: "URL amigável definida", pronto: Boolean(formulario.slug.trim()) },
     { label: "Resumo preenchido", pronto: Boolean(formulario.resumo.trim()) },
     {
       label: "Conteúdo escrito",
@@ -195,7 +196,26 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
       pronto:
         !formulario.imagemCapa || Boolean(formulario.imagemCapaAlt.trim()),
     },
+    {
+      label: "Título para busca definido",
+      pronto: Boolean((formulario.seoTitle || formulario.titulo).trim()),
+    },
+    {
+      label: "Descrição para busca definida",
+      pronto: Boolean((formulario.seoDescription || formulario.resumo).trim()),
+    },
+    {
+      label: "Imagem específica para compartilhamento",
+      pronto: Boolean(formulario.imagemOg || formulario.imagemCapa),
+    },
   ];
+  const imagemSocialEfetiva =
+    formulario.imagemOg || formulario.imagemCapa || "/opengraph-image";
+  const origemImagemSocial = formulario.imagemOg
+    ? "Imagem social personalizada"
+    : formulario.imagemCapa
+      ? "Imagem de capa usada como alternativa"
+      : "Imagem institucional padrão";
 
   return (
     <div className={styles.formPage}>
@@ -340,6 +360,10 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
                   }
                   placeholder="Campo editorial interno"
                 />
+                <span className={styles.fieldHint}>
+                  Use como guia para título, resumo e conteúdo. Este campo não
+                  garante posicionamento nos buscadores.
+                </span>
               </div>
             </div>
             <label htmlFor="seo-description">Meta description</label>
@@ -369,6 +393,10 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
               }
               placeholder={`${SITE_URL}/artigos/${formulario.slug || "url-do-artigo"}`}
             />
+            <span className={styles.fieldHint}>
+              Deixe vazio na maioria dos casos. Preencha apenas quando este
+              conteúdo também existir em outra URL principal.
+            </span>
             <div className={styles.googlePreview}>
               <span>alteracaodenomenobrasil.com.br › artigos</span>
               <strong>
@@ -498,18 +526,20 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
           <section className={styles.panel}>
             <h2>Imagem social</h2>
             <p className={styles.fieldHint}>
-              Recomendada: 1200 × 630, formato WEBP ou AVIF. Se ficar vazia,
-              será usada a capa.
+              Recomendada: 1200 × 630, formato WEBP ou AVIF. A prioridade é:
+              imagem social, capa e, por último, a arte institucional padrão.
             </p>
-            {formulario.imagemOg ? (
+            <div className={styles.socialPreview}>
               <Image
                 className={styles.imagePreview}
-                src={formulario.imagemOg}
-                alt="Prévia da imagem para redes sociais"
+                src={imagemSocialEfetiva}
+                alt="Prévia da imagem usada ao compartilhar o artigo"
                 width={600}
                 height={315}
+                unoptimized={imagemSocialEfetiva === "/opengraph-image"}
               />
-            ) : null}
+              <span>{origemImagemSocial}</span>
+            </div>
             <UploadImagem
               label={
                 formulario.imagemOg
@@ -527,6 +557,10 @@ export function FormularioArtigo({ artigo }: FormularioArtigoProps) {
                 Remover imagem
               </button>
             ) : null}
+            <p className={styles.fieldHint}>
+              O texto alternativo usado nas redes será o da capa; sem capa, será
+              usado o título do artigo.
+            </p>
           </section>
 
           <section className={styles.panel}>

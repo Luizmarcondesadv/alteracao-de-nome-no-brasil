@@ -4,11 +4,18 @@ import Youtube from "@tiptap/extension-youtube";
 
 export const TAMANHOS_MIDIA = ["compacto", "medio", "amplo"] as const;
 export const ALINHAMENTOS_MIDIA = ["esquerda", "centro", "direita"] as const;
+export const FORMATOS_IMAGEM = [
+  "original",
+  "horizontal",
+  "vertical",
+  "quadrado",
+] as const;
 export const ALINHAMENTOS_TEXTO = ["left", "center", "right"] as const;
 export const CORES_EDITORIAIS = ["laranja", "marrom", "suave"] as const;
 
 export type TamanhoMidia = (typeof TAMANHOS_MIDIA)[number];
 export type AlinhamentoMidia = (typeof ALINHAMENTOS_MIDIA)[number];
+export type FormatoImagem = (typeof FORMATOS_IMAGEM)[number];
 export type AlinhamentoTexto = (typeof ALINHAMENTOS_TEXTO)[number];
 export type CorEditorial = (typeof CORES_EDITORIAIS)[number];
 
@@ -28,6 +35,12 @@ export const ImagemEditorial = TiptapImage.extend({
         renderHTML: (attributes) => ({
           "data-alinhamento": attributes.alinhamento,
         }),
+      },
+      formato: {
+        default: "original",
+        parseHTML: (element) =>
+          element.getAttribute("data-formato") || "original",
+        renderHTML: (attributes) => ({ "data-formato": attributes.formato }),
       },
     };
   },

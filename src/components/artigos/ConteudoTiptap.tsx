@@ -37,6 +37,12 @@ const classesAlinhamentoMidia: Record<string, string> = {
   direita: styles.mediaRight,
 };
 
+const classesFormatoImagem: Record<string, string> = {
+  horizontal: styles.imageHorizontal,
+  vertical: styles.imageVertical,
+  quadrado: styles.imageSquare,
+};
+
 const classesCorEditorial: Record<string, string> = {
   laranja: styles.textOrange,
   marrom: styles.textBrown,
@@ -51,6 +57,12 @@ function obterClasseMidia(no: JSONContent): string {
     classesTamanhoMidia[tamanho] ?? styles.mediaWide,
     classesAlinhamentoMidia[alinhamento] ?? styles.mediaCenter,
   ].join(" ");
+}
+
+function obterClasseImagem(no: JSONContent): string {
+  const classeFormato =
+    classesFormatoImagem[String(no.attrs?.formato ?? "original")];
+  return [obterClasseMidia(no), classeFormato].filter(Boolean).join(" ");
 }
 
 function obterClasseAlinhamento(no: JSONContent): string | undefined {
@@ -202,7 +214,7 @@ function renderizarNo(
       const src = obterUrlSegura(String(no.attrs?.src ?? ""));
       if (!src) return null;
       return (
-        <figure className={obterClasseMidia(no)} key={key}>
+        <figure className={obterClasseImagem(no)} key={key}>
           <Image
             src={src}
             alt={String(no.attrs?.alt ?? "")}

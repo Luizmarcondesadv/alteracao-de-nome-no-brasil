@@ -2,7 +2,7 @@ import { Container } from "@/components/ui/Container";
 
 import styles from "./Landing.module.css";
 
-const perguntas = [
+export const perguntasFrequentes = [
   {
     pergunta: "Documentos com sobrenomes diferentes podem afetar uma viagem?",
     resposta:
@@ -11,17 +11,18 @@ const perguntas = [
   {
     pergunta: "Preciso viajar ao Brasil?",
     resposta:
-      "Não. Você assina digitalmente uma procuração pública, e o escritório conduz o procedimento no Brasil.",
-  },
-  {
-    pergunta: "Preciso ir ao consulado?",
-    resposta:
-      "Não. A procuração pública pode ser assinada digitalmente, sem comparecimento ao consulado.",
+      "Não. Com a procuração, o escritório conduz o procedimento no Brasil.",
   },
   {
     pergunta: "Preciso entrar com processo judicial?",
     resposta:
       "Em determinadas situações previstas no artigo 57, a alteração pode ser solicitada diretamente ao Registro Civil. Casos fora dessas hipóteses exigem outro caminho.",
+  },
+  {
+    pergunta:
+      "Mudei meu nome por decisão judicial no exterior. O artigo 57 resolve?",
+    resposta:
+      "Nem sempre. Quando existe uma decisão judicial estrangeira, principalmente em casos de mudança completa do nome, pode ser necessária a homologação no STJ antes da averbação no registro brasileiro. A análise inicial identifica o procedimento adequado.",
   },
   {
     pergunta: "Meu casamento ou divórcio precisa estar regularizado?",
@@ -44,7 +45,7 @@ export function PerguntasFrequentes() {
           <h2>Perguntas frequentes</h2>
         </div>
         <div className={styles.accordion}>
-          {perguntas.map((item) => (
+          {perguntasFrequentes.map((item) => (
             <details key={item.pergunta}>
               <summary>{item.pergunta}</summary>
               <p>{item.resposta}</p>

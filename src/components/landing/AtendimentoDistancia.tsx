@@ -13,9 +13,8 @@ export function AtendimentoDistancia() {
         <div className={styles.longTextDark}>
           <p>
             A alteração de nome prevista no artigo 57 pode ser conduzida no
-            Brasil por meio de representante. Você assina digitalmente uma
-            procuração pública, conferindo ao escritório poderes para solicitar
-            a alteração.
+            Brasil por meio de representante. A procuração confere ao escritório
+            poderes para solicitar a alteração.
           </p>
           <p>
             Com esses poderes, preparamos o requerimento, organizamos os
@@ -24,8 +23,7 @@ export function AtendimentoDistancia() {
             atualizada.
           </p>
           <p className={styles.distanceClosing}>
-            Você acompanha tudo à distância, sem viajar ao Brasil e sem
-            comparecer ao consulado.
+            Você acompanha tudo à distância, sem precisar viajar ao Brasil.
           </p>
         </div>
       </Container>

@@ -6,7 +6,13 @@ import { RastrearArtigo } from "@/components/analytics/RastrearArtigo";
 import { CardArtigo } from "@/components/artigos/CardArtigo";
 import { ConteudoTiptap } from "@/components/artigos/ConteudoTiptap";
 import { Container } from "@/components/ui/Container";
-import { SITE_NAME, SITE_URL } from "@/lib/constants/site";
+import {
+  DEFAULT_SOCIAL_IMAGE,
+  FACEBOOK_URL,
+  INSTAGRAM_URL,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/constants/site";
 import { calcularTempoLeitura } from "@/lib/utils/artigos";
 import { formatarData } from "@/lib/utils/formatarData";
 import { criarLinkWhatsApp } from "@/lib/utils/links";
@@ -26,10 +32,10 @@ export function ArtigoPublicacao({
   isPreview = false,
 }: ArtigoPublicacaoProps) {
   const canonical = artigo.seoCanonical || `${SITE_URL}/artigos/${artigo.slug}`;
-  const imagem =
-    artigo.imagemOg || artigo.imagemCapa || `${SITE_URL}/images/fotoHero.jpg`;
+  const imagem = artigo.imagemOg || artigo.imagemCapa || DEFAULT_SOCIAL_IMAGE;
   const dataPublicacao = artigo.dataPublicacao ?? artigo.createdAt;
   const tempoLeitura = calcularTempoLeitura(artigo.conteudo);
+  const nomeAutorSchema = artigo.autor.replace(/^Dr(?:a)?\.\s+/iu, "");
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -38,15 +44,32 @@ export function ArtigoPublicacao({
     image: [imagem],
     datePublished: dataPublicacao,
     dateModified: artigo.updatedAt,
+    inLanguage: "pt-BR",
+    isAccessibleForFree: true,
+    articleSection: artigo.categoria || undefined,
+    keywords: artigo.palavraChavePrincipal || undefined,
     author: {
       "@type": "Person",
-      name: artigo.autor,
+      "@id": `${SITE_URL}/#advogado`,
+      name: nomeAutorSchema,
+      honorificPrefix: "Dr.",
       jobTitle: "Advogado",
       identifier: artigo.oabAutor,
-      worksFor: { "@type": "Organization", name: SITE_NAME },
+      url: `${SITE_URL}/#advogado`,
+      sameAs: [FACEBOOK_URL, INSTAGRAM_URL],
+      worksFor: { "@id": `${SITE_URL}/#escritorio` },
     },
-    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-    mainEntityOfPage: canonical,
+    publisher: {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#escritorio`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/images/logo-mcds.webp`,
+      },
+    },
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
     url: canonical,
   };
   const breadcrumbJsonLd = {

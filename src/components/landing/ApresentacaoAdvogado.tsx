@@ -15,15 +15,15 @@ const destaques = [
 
 export function ApresentacaoAdvogado() {
   return (
-    <section className={styles.lightSection}>
+    <section className={styles.lightSection} id="advogado">
       <Container className={styles.lawyerGrid}>
         <div className={styles.lawyerImageFrame}>
           <Image
             className={styles.lawyerImage}
-            src="/images/fotoAdv.jpeg"
+            src="/images/fotoadv.webp"
             alt="Dr. Luiz Fernando Marcondes, advogado da MCDS Marcondes Advocacia"
-            width={693}
-            height={1040}
+            width={700}
+            height={1050}
             sizes="(max-width: 767px) 92vw, 42vw"
           />
         </div>

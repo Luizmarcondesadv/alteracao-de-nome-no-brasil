@@ -27,6 +27,12 @@ const tiposMarcasPermitidas = new Set([
 ]);
 const tamanhosMidiaPermitidos = new Set(["compacto", "medio", "amplo"]);
 const alinhamentosMidiaPermitidos = new Set(["esquerda", "centro", "direita"]);
+const formatosImagemPermitidos = new Set([
+  "original",
+  "horizontal",
+  "vertical",
+  "quadrado",
+]);
 const alinhamentosTextoPermitidos = new Set(["left", "center", "right"]);
 const coresEditoriaisPermitidas = new Set(["laranja", "marrom", "suave"]);
 
@@ -86,7 +92,8 @@ function conteudoTiptapEhSeguro(valor: unknown): boolean {
       !atributoOpcionalEhPermitido(
         no.attrs?.alinhamento,
         alinhamentosMidiaPermitidos,
-      )
+      ) ||
+      !atributoOpcionalEhPermitido(no.attrs?.formato, formatosImagemPermitidos)
     ) {
       return false;
     }

@@ -15,7 +15,7 @@ export function HeroPrincipal() {
         <div className={styles.heroContent}>
           <Image
             className={styles.heroLogo}
-            src="/images/logo-mcds.jpeg"
+            src="/images/logo-mcds.webp"
             alt="MCDS Marcondes Advocacia"
             width={157}
             height={127}
@@ -52,10 +52,10 @@ export function HeroPrincipal() {
         <div className={styles.heroImageFrame}>
           <Image
             className={styles.heroImage}
-            src="/images/fotoHero.jpg"
+            src="/images/fotohero.webp"
             alt="Dr. Luiz Fernando Marcondes durante atendimento jurídico"
-            width={738}
-            height={1108}
+            width={858}
+            height={1287}
             sizes="(min-width: 1024px) 38vw, 1px"
             priority
           />

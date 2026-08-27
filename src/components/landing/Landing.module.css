@@ -18,9 +18,14 @@
       rgba(60, 40, 32, 0.76) 48%,
       rgba(83, 43, 20, 0.92) 100%
     ),
-    url("/images/fotoHero.jpg");
-  background-position: 57% top;
-  background-size: cover;
+    url("/images/fotohero.webp");
+  background-position:
+    center,
+    57% bottom;
+  background-repeat: no-repeat;
+  background-size:
+    cover,
+    auto calc(100% - 9.5rem);
 }
 
 .heroGrid {
@@ -57,7 +62,7 @@
 
 .hero h1 {
   max-width: 14ch;
-  margin-bottom: clamp(17rem, 78vw, 21rem);
+  margin-bottom: clamp(14.5rem, 66vw, 17rem);
   color: var(--color-cream);
   font-size: clamp(2.25rem, 8.5vw, 4.8rem);
   font-weight: 800;
@@ -69,7 +74,7 @@
   max-width: 34rem;
   margin-bottom: 1rem;
   color: var(--color-orange);
-  font-size: clamp(1.2rem, 4vw, 1.65rem);
+  font-size: clamp(1.35rem, 4.5vw, 1.85rem);
   font-weight: 700;
   line-height: 1.35;
 }
@@ -357,6 +362,40 @@
   font-weight: 700;
 }
 
+.judicialDecisionSection {
+  padding: clamp(3.5rem, 8vw, 5rem) 0;
+  background: var(--color-cream);
+  color: var(--color-brown);
+}
+
+.judicialDecisionCard {
+  display: grid;
+  max-width: 58rem;
+  gap: 1rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: transparent;
+}
+
+.judicialDecisionCard h2 {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(1.65rem, 5vw, 2.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.judicialDecisionCard p {
+  max-width: 48rem;
+  margin: 0;
+  color: var(--color-brown-soft);
+}
+
+.judicialDecisionCard .primaryCta {
+  width: fit-content;
+  margin-top: 0.5rem;
+}
+
 .relatedGrid {
   display: grid;
   gap: 1rem;
@@ -592,6 +631,7 @@
   width: 100%;
   height: 100%;
   aspect-ratio: 3 / 4;
+  box-shadow: 0.9rem 0.9rem 0 var(--color-orange);
   object-fit: cover;
   object-position: 50% 20%;
 }
@@ -752,12 +792,18 @@
   .hero {
     padding-top: 4rem;
     padding-bottom: 4.5rem;
-    background-position: 50% top;
+    background-position:
+      center,
+      50% bottom;
   }
 
   .hero h1 {
-    margin-bottom: clamp(18rem, 34vw, 22rem);
+    margin-bottom: clamp(14rem, 22vw, 17rem);
     font-size: clamp(3.25rem, 7.2vw, 4.25rem);
+  }
+
+  .heroConsequence {
+    margin-bottom: 1rem;
   }
 
   .lawyerGrid {
@@ -856,8 +902,12 @@
   }
 
   .hero h1 {
-    margin-bottom: 2.25rem;
+    margin-bottom: 2rem;
     font-size: clamp(3.8rem, 5.35vw, 4.8rem);
+  }
+
+  .heroConsequence {
+    margin-bottom: 1rem;
   }
 
   .heroLogo {
