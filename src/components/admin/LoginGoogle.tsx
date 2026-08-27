@@ -12,13 +12,11 @@ export function LoginGoogle() {
   async function entrarComGoogle() {
     setEstado("loading");
     const supabase = criarSupabaseBrowser();
-    const siteUrl =
-      process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
-      window.location.origin;
+    const callbackUrl = new URL("/auth/callback", window.location.origin);
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${siteUrl}/auth/callback?next=/admin`,
+        redirectTo: callbackUrl.toString(),
         queryParams: { prompt: "select_account" },
       },
     });

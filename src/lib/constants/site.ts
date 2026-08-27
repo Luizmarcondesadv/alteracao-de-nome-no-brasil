@@ -1,4 +1,4 @@
-export const SITE_URL = "https://alteracaodenomenobrasil.com.br";
+export const SITE_URL = "https://www.alteracaodenomenobrasil.com.br";
 export const SITE_NAME = "MCDS Marcondes Advocacia";
 export const SITE_ALTERNATE_NAME = "Alteração de Nome no Brasil";
 export const ADVOGADO_NOME = "Dr. Luiz Fernando Marcondes";
