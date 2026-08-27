@@ -7,6 +7,7 @@ import {
   GoogleIcon,
   InstagramIcon,
   WhatsAppIcon,
+  YouTubeIcon,
 } from "@/components/icons/BrandIcons";
 import { Container } from "@/components/ui/Container";
 import {
@@ -18,6 +19,7 @@ import {
   GOOGLE_REVIEWS_URL,
   INSTAGRAM_URL,
   WHATSAPP_DISPLAY,
+  YOUTUBE_URL,
 } from "@/lib/constants/site";
 import { criarLinkWhatsApp } from "@/lib/utils/links";
 
@@ -103,6 +105,15 @@ export function SiteFooter() {
                 title="Instagram"
               >
                 <InstagramIcon />
+              </a>
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube de Luiz Fernando Marcondes"
+                title="YouTube"
+              >
+                <YouTubeIcon />
               </a>
               <a
                 href={GOOGLE_REVIEWS_URL}

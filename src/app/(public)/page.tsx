@@ -25,6 +25,7 @@ import {
   SITE_ALTERNATE_NAME,
   SITE_NAME,
   SITE_URL,
+  YOUTUBE_URL,
 } from "@/lib/constants/site";
 import { buscarArtigosPublicados } from "@/services/artigos/consultasPublicas";
 
@@ -54,7 +55,7 @@ export default async function HomePage() {
     },
     image: `${SITE_URL}/images/fotoadv.webp`,
     email: CONTACT_EMAIL,
-    sameAs: [FACEBOOK_URL, INSTAGRAM_URL],
+    sameAs: [FACEBOOK_URL, INSTAGRAM_URL, YOUTUBE_URL],
     areaServed: ["BR", "US", "PT"],
     address: {
       "@type": "PostalAddress",
@@ -73,7 +74,7 @@ export default async function HomePage() {
     identifier: ADVOGADO_OAB,
     image: `${SITE_URL}/images/fotoadv.webp`,
     url: `${SITE_URL}/#advogado`,
-    sameAs: [FACEBOOK_URL, INSTAGRAM_URL],
+    sameAs: [FACEBOOK_URL, INSTAGRAM_URL, YOUTUBE_URL],
     worksFor: { "@id": `${SITE_URL}/#escritorio` },
   };
   const faqJsonLd = {

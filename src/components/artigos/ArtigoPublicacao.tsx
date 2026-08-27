@@ -12,6 +12,7 @@ import {
   INSTAGRAM_URL,
   SITE_NAME,
   SITE_URL,
+  YOUTUBE_URL,
 } from "@/lib/constants/site";
 import { calcularTempoLeitura } from "@/lib/utils/artigos";
 import { formatarData } from "@/lib/utils/formatarData";
@@ -56,7 +57,7 @@ export function ArtigoPublicacao({
       jobTitle: "Advogado",
       identifier: artigo.oabAutor,
       url: `${SITE_URL}/#advogado`,
-      sameAs: [FACEBOOK_URL, INSTAGRAM_URL],
+      sameAs: [FACEBOOK_URL, INSTAGRAM_URL, YOUTUBE_URL],
       worksFor: { "@id": `${SITE_URL}/#escritorio` },
     },
     publisher: {
