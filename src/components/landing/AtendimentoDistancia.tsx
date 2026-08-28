@@ -12,9 +12,9 @@ export function AtendimentoDistancia() {
         </div>
         <div className={styles.longTextDark}>
           <p>
-            A alteração de nome prevista no artigo 57 pode ser conduzida no
+            Em muitos casos, a alteração de sobrenome pode ser conduzida no
             Brasil por meio de representante. A procuração confere ao escritório
-            poderes para solicitar a alteração.
+            os poderes necessários para apresentar o pedido.
           </p>
           <p>
             Com esses poderes, preparamos o requerimento, organizamos os

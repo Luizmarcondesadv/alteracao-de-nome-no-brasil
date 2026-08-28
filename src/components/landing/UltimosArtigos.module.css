@@ -38,6 +38,23 @@
   color: var(--color-brown-soft);
 }
 
+.carousel {
+  display: grid;
+  grid-auto-columns: min(84vw, 22rem);
+  grid-auto-flow: column;
+  gap: 1.25rem;
+  padding-bottom: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--color-orange) rgba(60, 40, 32, 0.12);
+  scrollbar-width: thin;
+  scroll-snap-type: x mandatory;
+}
+
+.carousel > * {
+  scroll-snap-align: start;
+}
+
 @media (min-width: 48rem) {
   .section {
     padding: 6rem 0;
@@ -47,5 +64,11 @@
     flex-direction: row;
     align-items: end;
     justify-content: space-between;
+  }
+}
+
+@media (min-width: 64rem) {
+  .carousel {
+    grid-auto-columns: calc((100% - 2.5rem) / 3);
   }
 }

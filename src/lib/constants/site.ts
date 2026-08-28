@@ -11,7 +11,7 @@ export const FACEBOOK_URL =
   "https://www.facebook.com/luizfernando.marcondes.7?mibextid=wwXIfr&rdid=CNPdQU8Vpr8uKh2f&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18nM9jLhD3%2F%3Fmibextid%3DwwXIfr#";
 export const INSTAGRAM_URL = "https://www.instagram.com/luizmarcondesadv/";
 export const YOUTUBE_URL = "https://www.youtube.com/@luizmarcondesadv";
-export const WHATSAPP_DISPLAY = "62 8196-1588";
+export const WHATSAPP_DISPLAY = "(62) 98196-1588";
 export const GOOGLE_REVIEWS_URL = "https://share.google/O3glQ8niVUmRRApPu";
 export const CASAMENTO_EXTERIOR_URL = "https://www.casamentonoexterior.com.br/";
 export const DIVORCIO_EXTERIOR_URL = "https://www.divorcionoexterior.com.br/";
@@ -20,4 +20,4 @@ export const MAX_UPLOAD_SIZE = 8_000_000;
 export const ARTIGOS_BUCKET = "artigos";
 
 export const WHATSAPP_MESSAGE =
-  "Olá, moro em [país] e meu sobrenome nos documentos brasileiros está diferente do utilizado no exterior. Gostaria de entender o que preciso regularizar.";
+  "Olá, moro fora do Brasil e meu sobrenome nos documentos brasileiros está diferente do que utilizo no exterior. Gostaria de entender o que preciso regularizar.";

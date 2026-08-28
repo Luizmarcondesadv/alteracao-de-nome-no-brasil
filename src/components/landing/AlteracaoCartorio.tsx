@@ -21,15 +21,19 @@ export function AlteracaoCartorio() {
           </p>
           <p>Essa possibilidade pode atender quem:</p>
           <ul>
-            <li>deseja incluir o sobrenome do cônjuge depois do casamento;</li>
-            <li>passou a utilizar outro sobrenome no exterior;</li>
             <li>
-              manteve o sobrenome depois do divórcio e decidiu retirá-lo
-              posteriormente.
+              deseja incluir ou excluir o sobrenome do cônjuge durante o
+              casamento;
             </li>
+            <li>
+              pretende retirar o sobrenome do ex-cônjuge depois do divórcio;
+            </li>
+            <li>deseja incluir um sobrenome familiar.</li>
           </ul>
           <p className={styles.legalAlert}>
-            Mas o estado civil precisa estar correto no Brasil.
+            Quando a alteração estiver relacionada a casamento ou divórcio
+            realizado no exterior, esse estado civil precisa estar regularizado
+            no Brasil.
           </p>
         </div>
       </Container>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { MenuIcon } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { LinkRastreavel } from "@/components/analytics/LinkRastreavel";
@@ -23,6 +24,7 @@ import { criarLinkWhatsApp } from "@/lib/utils/links";
 import styles from "./MenuFlutuante.module.css";
 
 export function MenuFlutuante() {
+  const pathname = usePathname();
   const [visivel, setVisivel] = useState(true);
 
   useEffect(() => {
@@ -38,6 +40,10 @@ export function MenuFlutuante() {
     observer.observe(hero);
     return () => observer.disconnect();
   }, []);
+
+  if (pathname === "/artigos" || pathname.startsWith("/artigos/")) {
+    return null;
+  }
 
   return (
     <Sheet>

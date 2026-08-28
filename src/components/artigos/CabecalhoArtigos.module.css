@@ -1,0 +1,49 @@
+.header {
+  border-bottom: 1px solid rgba(245, 239, 230, 0.14);
+  background: var(--color-brown);
+  color: var(--color-cream);
+}
+
+.inner {
+  display: flex;
+  min-height: 5.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.logoLink {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.logoLink img {
+  width: 4.75rem;
+  height: auto;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 2.25rem);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.navigation a {
+  text-decoration: none;
+}
+
+.navigation a:hover {
+  color: var(--color-orange);
+}
+
+@media (min-width: 48rem) {
+  .inner {
+    min-height: 6.5rem;
+  }
+
+  .logoLink img {
+    width: 5.5rem;
+  }
+}

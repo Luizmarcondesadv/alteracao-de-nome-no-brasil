@@ -33,8 +33,8 @@ export function SiteFooter() {
           <section className={styles.brand} aria-labelledby="footer-office">
             <h2 id="footer-office">MCDS Marcondes Advocacia</h2>
             <p>
-              Atendimento jurídico para brasileiros residentes no exterior, com
-              condução à distância e acompanhamento individualizado.
+              Atendimento jurídico à distância para brasileiros residentes no
+              exterior.
             </p>
             <strong>{ADVOGADO_OAB}</strong>
           </section>

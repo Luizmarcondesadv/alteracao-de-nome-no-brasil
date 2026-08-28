@@ -15,7 +15,7 @@ const semRegularizar = [
 const comRegularizacao = [
   "Certidão brasileira com o sobrenome atualizado.",
   "Base para atualizar CPF, passaporte e outros documentos.",
-  "Identidade coerente no Brasil e no exterior.",
+  "Maior coerência entre seus documentos no Brasil e no exterior.",
   "Menos exigências por divergência de nome.",
   "Mais segurança em viagens, contratos e patrimônio.",
 ];

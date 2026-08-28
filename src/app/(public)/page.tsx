@@ -32,7 +32,7 @@ import { buscarArtigosPublicados } from "@/services/artigos/consultasPublicas";
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const { artigos } = await buscarArtigosPublicados(1, 3);
+  const paginaArtigos = await buscarArtigosPublicados(1, 9);
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -129,7 +129,9 @@ export default async function HomePage() {
       <Feedbacks />
       <ApresentacaoAdvogado />
       <PerguntasFrequentes />
-      <UltimosArtigos artigos={artigos} />
+      {paginaArtigos.totalArtigos >= 3 ? (
+        <UltimosArtigos artigos={paginaArtigos.artigos} />
+      ) : null}
       <ChamadaFinal />
     </>
   );

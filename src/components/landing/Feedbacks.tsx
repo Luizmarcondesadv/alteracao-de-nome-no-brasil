@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { StarIcon } from "lucide-react";
-import { useState } from "react";
+import { ChevronLeftIcon, ChevronRightIcon, StarIcon } from "lucide-react";
+import { useRef, useState } from "react";
 
 import { LinkRastreavel } from "@/components/analytics/LinkRastreavel";
 import { GoogleIcon } from "@/components/icons/BrandIcons";
@@ -19,11 +19,10 @@ const feedbacks = [
     imagem: null,
   },
   {
-    nome: "Alex Cury",
-    detalhe: "HOA Board",
+    nome: "Adriana Nesbit",
     texto:
-      "O Luis é um dos melhores advogados que já tive no Brasil. Ele é extremamente competente, muito objetivo e um prazer trabalhar com ele. Não há problema jurídico sem uma solução viável e transparente. Eu mudei meu nome e adotei duas crianças com meu companheiro nos EUA. Ele conseguiu a homologação da adoção internacional no Brasil, os passaportes brasileiros para meus filhos e a mudança do meu nome também, com a aprovação do Supremo Tribunal Federal. Serei eternamente grata a ele por sua gentileza, honestidade e profissionalismo. Muito obrigada! 🙏",
-    imagem: "/images/avaliacoes/alex-cury.png",
+      "O Senhor Marcondes foi um profissional excelente no processo do meu divórcio com um Americano. Super profissional e discreto na sua conduta, me orientou passo a passo com sabedoria e muito respeito em um dos momentos mais tristes da minha vida. Eu recomendo os seus serviços para todas as pessoas que moram no exterior pois o senhor Marcondes é muito instruído em seus conhecimentos. Muito agradecida pelo seus serviços de honestidade.",
+    imagem: "/images/avaliacoes/adrianaNesbit.png",
   },
   {
     nome: "Juliana Dias",
@@ -76,7 +75,6 @@ function FeedbackCard({ feedback }: { feedback: Feedback }) {
         </div>
         <div>
           <strong>{feedback.nome}</strong>
-          {feedback.detalhe ? <span>{feedback.detalhe}</span> : null}
           <div className={styles.feedbackStars} aria-label="Cinco estrelas">
             {Array.from({ length: 5 }, (_, index) => (
               <StarIcon aria-hidden="true" key={index} size={15} />
@@ -101,14 +99,43 @@ function FeedbackCard({ feedback }: { feedback: Feedback }) {
 }
 
 export function Feedbacks() {
+  const carrosselRef = useRef<HTMLDivElement>(null);
+
+  function rolarFeedbacks(direcao: -1 | 1) {
+    const carrossel = carrosselRef.current;
+    if (!carrossel) return;
+
+    const primeiroCard = carrossel.firstElementChild as HTMLElement | null;
+    const deslocamento =
+      (primeiroCard?.offsetWidth ?? carrossel.clientWidth) + 16;
+    carrossel.scrollBy({ left: direcao * deslocamento, behavior: "smooth" });
+  }
+
   return (
     <section className={styles.darkSection}>
       <Container>
-        <h2 className={styles.feedbackTitle}>
-          Quem precisou resolver uma pendência no Brasil conta como foi o
-          atendimento
-        </h2>
-        <div className={styles.feedbackScroller}>
+        <div className={styles.feedbackHeading}>
+          <h2 className={styles.feedbackTitle}>
+            Brasileiros no exterior contam como foi o atendimento
+          </h2>
+          <div className={styles.carouselControls}>
+            <button
+              type="button"
+              aria-label="Ver avaliações anteriores"
+              onClick={() => rolarFeedbacks(-1)}
+            >
+              <ChevronLeftIcon aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label="Ver próximas avaliações"
+              onClick={() => rolarFeedbacks(1)}
+            >
+              <ChevronRightIcon aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+        <div className={styles.feedbackScroller} ref={carrosselRef}>
           {feedbacks.map((feedback) => (
             <FeedbackCard feedback={feedback} key={feedback.nome} />
           ))}

@@ -4,7 +4,6 @@ import { CardArtigo } from "@/components/artigos/CardArtigo";
 import { Container } from "@/components/ui/Container";
 import type { Artigo } from "@/types/artigo";
 
-import articleStyles from "@/components/artigos/Artigos.module.css";
 import styles from "./UltimosArtigos.module.css";
 
 interface UltimosArtigosProps {
@@ -23,7 +22,10 @@ export function UltimosArtigos({ artigos }: UltimosArtigosProps) {
           <Link href="/artigos">Ver todos os artigos</Link>
         </div>
         {artigos.length ? (
-          <div className={articleStyles.articlesGrid}>
+          <div
+            className={styles.carousel}
+            aria-label="Artigos publicados recentemente"
+          >
             {artigos.map((artigo) => (
               <CardArtigo artigo={artigo} key={artigo.id} />
             ))}

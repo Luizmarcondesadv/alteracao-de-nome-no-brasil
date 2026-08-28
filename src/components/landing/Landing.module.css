@@ -201,6 +201,45 @@
   color: var(--color-brown);
 }
 
+.compactSituationsSection {
+  padding-top: 3.825rem;
+  padding-bottom: 2.25rem;
+}
+
+.compactSituationsSection h2 {
+  margin-bottom: 1.6rem;
+}
+
+.relatedServicesSection {
+  padding: 2.25rem 0 3.825rem;
+  background: linear-gradient(
+    180deg,
+    var(--color-cream) 0%,
+    var(--color-cream) 38%,
+    var(--color-brown) 38%,
+    var(--color-brown) 100%
+  );
+  color: var(--color-brown);
+}
+
+.relatedServicesSection .relatedCard {
+  background: var(--color-cream);
+  box-shadow: 0 16px 34px rgba(60, 40, 32, 0.1);
+}
+
+.relatedServicesSection .relatedClosing {
+  color: rgba(245, 239, 230, 0.78);
+}
+
+.relatedServicesSection .relatedClosing p:first-child {
+  color: var(--color-cream);
+}
+
+.compactStepsSection {
+  padding-top: 3.825rem;
+  padding-bottom: 3.825rem;
+}
+
 .lightSection h2,
 .darkSection h2,
 .faqSection h2,
@@ -465,8 +504,46 @@
   color: var(--color-brown-soft);
 }
 
-.feedbackTitle {
+.feedbackHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.darkSection .feedbackTitle {
   max-width: 19ch;
+  margin: 0;
+  font-size: clamp(1.85rem, 5.5vw, 3.15rem);
+}
+
+.carouselControls {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.55rem;
+}
+
+.carouselControls button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(245, 239, 230, 0.34);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-cream);
+}
+
+.carouselControls button:hover {
+  border-color: var(--color-orange);
+  color: var(--color-orange);
+}
+
+.carouselControls svg {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .feedbackScroller {
@@ -484,10 +561,10 @@
 
 .feedbackCard {
   display: flex;
-  width: min(78vw, 19rem);
-  min-width: min(78vw, 19rem);
-  aspect-ratio: 1;
-  flex: 0 0 min(78vw, 19rem);
+  width: min(calc(100vw - 3rem), 22rem);
+  min-width: min(calc(100vw - 3rem), 22rem);
+  height: 19rem;
+  flex: 0 0 min(calc(100vw - 3rem), 22rem);
   flex-direction: column;
   align-self: flex-start;
   padding: 1.25rem;
@@ -499,7 +576,8 @@
 }
 
 .feedbackCardExpanded {
-  aspect-ratio: auto;
+  height: auto;
+  min-height: 19rem;
   overflow: visible;
 }
 
@@ -591,7 +669,7 @@
 
 .feedbackReadMore {
   width: fit-content;
-  margin: auto 0 0;
+  margin: 0.25rem 0 0;
   padding: 0;
   border: 0;
   border-bottom: 1px solid currentColor;
@@ -603,7 +681,7 @@
 }
 
 .feedbackCard footer {
-  margin-top: 0.65rem;
+  margin-top: auto;
   padding-top: 0.65rem;
   border-top: 1px solid var(--color-border);
   color: var(--color-brown-soft);
@@ -842,6 +920,21 @@
     height: 100%;
     min-height: 44rem;
   }
+
+  .compactSituationsSection {
+    padding-top: 5.1rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .relatedServicesSection {
+    padding-top: 2.5rem;
+    padding-bottom: 5.1rem;
+  }
+
+  .compactStepsSection {
+    padding-top: 5.1rem;
+    padding-bottom: 5.1rem;
+  }
 }
 
 @media (min-width: 64rem) {
@@ -932,23 +1025,26 @@
   }
 
   .feedbackScroller {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
     gap: 1rem;
     margin: 0;
-    padding: 0;
-    overflow: visible;
+    padding: 0 0 1rem;
+    overflow-x: auto;
   }
 
   .feedbackCard {
-    width: 100%;
-    min-width: 0;
-    flex-basis: auto;
+    width: calc((100% - 2rem) / 3);
+    min-width: calc((100% - 2rem) / 3);
+    height: 19rem;
+    aspect-ratio: auto;
+    flex-basis: calc((100% - 2rem) / 3);
     padding: 1rem;
   }
 
   .feedbackCardExpanded {
-    grid-column: span 2;
+    min-height: 19rem;
+    aspect-ratio: auto;
+    flex-basis: calc((100% - 2rem) / 3);
   }
 
   .feedbackAvatar {
@@ -966,9 +1062,9 @@
   }
 
   .feedbackQuote p {
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     line-height: 1.45;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 7;
   }
 
   .feedbackCardExpanded .feedbackQuote p {
@@ -981,7 +1077,7 @@
   }
 
   .feedbackCard footer {
-    margin-top: 0.5rem;
+    margin-top: auto;
     padding-top: 0.5rem;
     font-size: 0.65rem;
   }
@@ -1001,11 +1097,5 @@
 
   .stepsGrid li:last-child {
     border-right: 0;
-  }
-}
-
-@media (min-width: 75rem) {
-  .feedbackScroller {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }

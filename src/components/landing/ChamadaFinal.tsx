@@ -9,8 +9,8 @@ export function ChamadaFinal() {
     <section className={styles.finalCta}>
       <Container className={styles.finalCtaContent}>
         <h2>
-          O documento que você deixa para regularizar hoje pode ser exatamente o
-          documento que vão exigir <span>amanhã.</span>
+          O documento que você deixa para regularizar hoje pode ser o documento
+          que vão exigir <span>amanhã.</span>
         </h2>
         <div>
           <p>Talvez seu caso exija apenas a alteração do sobrenome.</p>

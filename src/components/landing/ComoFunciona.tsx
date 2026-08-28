@@ -27,7 +27,7 @@ const etapas = [
 
 export function ComoFunciona() {
   return (
-    <section className={styles.lightSection}>
+    <section className={`${styles.lightSection} ${styles.compactStepsSection}`}>
       <Container>
         <h2>Como funciona</h2>
         <ol className={styles.stepsGrid}>

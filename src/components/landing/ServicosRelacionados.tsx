@@ -4,7 +4,7 @@ import styles from "./Landing.module.css";
 
 export function ServicosRelacionados() {
   return (
-    <section className={styles.lightSection}>
+    <section className={styles.relatedServicesSection}>
       <Container>
         <div className={styles.relatedGrid}>
           <article className={styles.relatedCard}>

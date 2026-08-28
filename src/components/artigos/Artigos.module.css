@@ -158,15 +158,15 @@
 
 .articleHeader {
   max-width: 58rem;
-  padding-top: 3.5rem;
-  padding-bottom: 2.5rem;
+  padding-top: 2.5rem;
+  padding-bottom: 2rem;
 }
 
 .breadcrumbs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
   color: var(--color-brown-soft);
   font-size: 0.78rem;
 }
@@ -189,7 +189,7 @@
 
 .articleHeader h1 {
   margin-bottom: 1.25rem;
-  font-size: clamp(2.15rem, 8vw, 4.6rem);
+  font-size: clamp(1.8rem, 7vw, 3.7rem);
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1.06;
@@ -501,7 +501,11 @@
   }
 
   .articleHeader {
-    padding-top: 5rem;
-    padding-bottom: 3.5rem;
+    padding-top: 3.25rem;
+    padding-bottom: 2.75rem;
+  }
+
+  .articleHeader h1 {
+    font-size: clamp(2.7rem, 4.5vw, 3.7rem);
   }
 }

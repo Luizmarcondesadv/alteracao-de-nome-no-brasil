@@ -27,7 +27,9 @@ const situacoes = [
 
 export function SituacoesSobrenome() {
   return (
-    <section className={styles.lightSection}>
+    <section
+      className={`${styles.lightSection} ${styles.compactSituationsSection}`}
+    >
       <Container>
         <h2 className={styles.centeredTitle}>Qual destas situações é a sua?</h2>
         <div className={styles.situationsGrid}>

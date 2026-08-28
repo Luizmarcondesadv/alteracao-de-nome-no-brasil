@@ -32,6 +32,7 @@ export function HeroPrincipal() {
           </p>
           <LinkRastreavel
             className={styles.primaryCta}
+            data-whatsapp-primary="true"
             href={criarLinkWhatsApp()}
             eventName="whatsapp_hero"
             target="_blank"

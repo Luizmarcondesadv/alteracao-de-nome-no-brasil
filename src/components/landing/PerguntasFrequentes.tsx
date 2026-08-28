@@ -11,7 +11,7 @@ export const perguntasFrequentes = [
   {
     pergunta: "Preciso viajar ao Brasil?",
     resposta:
-      "Não. Com a procuração, o escritório conduz o procedimento no Brasil.",
+      "Em regra, não. Com a procuração, o escritório conduz o procedimento no Brasil e acompanha as etapas perante o Registro Civil.",
   },
   {
     pergunta: "Preciso entrar com processo judicial?",
@@ -27,7 +27,7 @@ export const perguntasFrequentes = [
   {
     pergunta: "Meu casamento ou divórcio precisa estar regularizado?",
     resposta:
-      "O estado civil precisa estar correto no Brasil. Dependendo do caso, pode ser necessário registrar o casamento ou regularizar o divórcio antes da alteração.",
+      "Quando a alteração do sobrenome estiver relacionada ao casamento ou ao divórcio, o estado civil correspondente precisa estar regularizado no Brasil. Dependendo do caso, essa será a primeira etapa.",
   },
   {
     pergunta: "Quanto tempo demora?",
