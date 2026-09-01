@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/constants/site";
 import { buscarArtigosParaSeo } from "@/services/artigos/consultasPublicas";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const artigos = await buscarArtigosParaSeo();

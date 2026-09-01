@@ -2,7 +2,7 @@
 
 import { randomUUID } from "node:crypto";
 
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 
 import { exigirAdministrador } from "@/lib/auth/admin";
 import { ARTIGOS_BUCKET, MAX_UPLOAD_SIZE } from "@/lib/constants/site";
@@ -56,7 +56,7 @@ async function arquivoPossuiAssinaturaValida(
 }
 
 function revalidarConteudo(slug?: string) {
-  revalidateTag("artigos", "max");
+  updateTag("artigos");
   revalidatePath("/");
   revalidatePath("/artigos");
   revalidatePath("/sitemap.xml");

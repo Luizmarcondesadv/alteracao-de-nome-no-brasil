@@ -130,6 +130,9 @@ export const buscarArtigosRelacionados = unstable_cache(
 );
 
 export async function buscarArtigosParaSeo(limite = 1000): Promise<Artigo[]> {
-  const pagina = await buscarArtigosPublicados(1, limite || DEFAULT_PAGE_SIZE);
+  const pagina = await consultarArtigosPublicados(
+    1,
+    limite || DEFAULT_PAGE_SIZE,
+  );
   return pagina.artigos;
 }
