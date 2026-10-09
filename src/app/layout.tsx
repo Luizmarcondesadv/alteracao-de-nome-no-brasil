@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Regularize seu sobrenome no Brasil mesmo morando no exterior. Entenda inclusão, retirada, artigo 57, documentos e atendimento jurídico à distância.",
+    "Mudou seu sobrenome no exterior e precisa atualizar seu nome no Brasil? A MCDS atua em pedidos de inclusão, exclusão e alteração de sobrenome, inclusive pelo artigo 57.",
   applicationName: SITE_NAME,
   creator: "Dr. Luiz Fernando Marcondes",
   publisher: SITE_NAME,

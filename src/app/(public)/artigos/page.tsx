@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 
 import { ListaArtigos } from "@/components/artigos/ListaArtigos";
 import { Container } from "@/components/ui/Container";
-import { SITE_URL } from "@/lib/constants/site";
+import {
+  DEFAULT_SOCIAL_IMAGE,
+  DEFAULT_SOCIAL_IMAGE_ALT,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/constants/site";
 import { buscarArtigosPublicados } from "@/services/artigos/consultasPublicas";
 
 import styles from "@/components/artigos/Artigos.module.css";
@@ -26,10 +31,26 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       locale: "pt_BR",
+      siteName: SITE_NAME,
       url: `${SITE_URL}${canonical}`,
       title: "Artigos sobre Alteração de Sobrenome no Brasil | MCDS",
       description:
         "Conteúdo jurídico sobre alteração de sobrenome e regularização de documentos para brasileiros no exterior.",
+      images: [
+        {
+          url: DEFAULT_SOCIAL_IMAGE,
+          alt: DEFAULT_SOCIAL_IMAGE_ALT,
+          width: 1200,
+          height: 630,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Artigos sobre Alteração de Sobrenome no Brasil | MCDS",
+      description:
+        "Conteúdo jurídico sobre alteração de sobrenome e regularização de documentos para brasileiros no exterior.",
+      images: [{ url: DEFAULT_SOCIAL_IMAGE, alt: DEFAULT_SOCIAL_IMAGE_ALT }],
     },
   };
 }
